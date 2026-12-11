@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Miro;Sean;;;
+FN:Sean Miro
+TITLE:Service Operations & Transformation Executive
+EMAIL;TYPE=INTERNET,WORK,PREF:Seanmiro1@gmail.com
+URL:https://seanmiro.com/
+item1.URL:https://www.linkedin.com/in/Seanmiro/
+item1.X-ABLabel:LinkedIn
+item2.URL:https://calendly.com/seanmiro
+item2.X-ABLabel:Schedule a conversation
+NOTE:Service Leadership in Practice
+END:VCARD
