@@ -95,14 +95,15 @@
     #tools :is(a,button):hover { background: #265479; }
     #tools button:disabled { cursor: default; opacity: .45; background: none; }
     #viewer :is(a,button):focus-visible { outline: 3px solid #ffc95b; outline-offset: 1px; }
+    #tools [hidden] { display: none; }
     #tools #exit { background: #ffcf65; color: #122b46; }
-    #count { font-variant-numeric: tabular-nums; text-align: center; min-width: 6.6em; }
+    #count { font-variant-numeric: tabular-nums; text-align: center; min-width: 6.4em; }
     #message { position: absolute; margin: 1rem; text-align: center; }
     #screen.idle #tools:not(:focus-within) { opacity: 0; pointer-events: none; }
     #screen.idle { cursor: none; }
-    @media (max-width: 390px) {
+    @media (max-width: 455px) {
       #tools { font-size: .82rem; gap: 0; }
-      #tools :is(a,button) { padding-inline: .45rem; }
+      #tools :is(a,button) { padding-inline: .4rem; min-width: 38px; }
     }
     @media (prefers-reduced-motion: reduce) { #tools { transition: none; } }
   </style>
@@ -191,6 +192,9 @@
         <span id="count" aria-live="polite" aria-atomic="true"></span>
         <button class="turn" id="forward" aria-label="Next slide" disabled>→</button>
         <a id="original" target="_blank" rel="noopener nofollow" aria-label="Open original PDF in a new tab">Open PDF</a>
+        <button id="retry" aria-label="Full screen" title="Full screen" hidden>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5M2 13v5h5m6 0h5v-5"/></svg>
+        </button>
         <button id="exit" aria-label="Exit presentation">Exit</button>
       </div>
     </div>
@@ -246,26 +250,41 @@
       slide.alt = label + '. ' + item.title;
       slide.src = item.src;
       original.href = source + '#page=' + current;
+      // Keep keyboard navigation active when a link disappears or a control is disabled.
+      const active = document.activeElement;
+      if (page.contains(active) || (active === back && current === 1) ||
+          (active === forward && current === slides.length)) stage.focus();
       back.disabled = current === 1;
       forward.disabled = current === slides.length;
       for (const link of links) link.hidden = Number(link.dataset.on) !== current;
       message.hidden = true;
       page.hidden = false;
-      if (document.activeElement.closest('[hidden],:disabled')) stage.focus();
       wake();
     }
+
+    const root = document.documentElement, retry = get('retry');
+    let presenting = false;
+    async function expand() {
+      retry.hidden = true;
+      if (!root.requestFullscreen || !document.fullscreenEnabled) return;
+      try {
+        await root.requestFullscreen();
+      } catch (error) {
+        // The fitted viewer stays usable if the browser declines full screen.
+        console.warn('Slide viewer using window mode:', error.message);
+        retry.hidden = false;
+        wake();
+      }
+    }
+    retry.onclick = () => { stage.focus(); expand(); };
 
     function openViewer(e) {
       if (e.button !== 0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
       if (viewer.open) return;
+      // Ask during the launch click, before changing focus or fetching pages.
+      expand();
       viewer.showModal();
       e.preventDefault();
-      // Request full screen during the original click. The dialog also fits the
-      // browser window if full screen is disabled, unsupported or declined.
-      if (stage.requestFullscreen && document.fullscreenEnabled) {
-        try { stage.requestFullscreen({navigationUI: 'hide'}).catch(() => {}); }
-        catch { /* Keep the fitted view. */ }
-      }
       original.href = source;
       page.hidden = true;
       message.textContent = 'Loading slides…';
@@ -279,7 +298,7 @@
     }
 
     function exit() {
-      if (document.fullscreenElement === stage) document.exitFullscreen().catch(() => viewer.close());
+      if (presenting && document.fullscreenElement === root) document.exitFullscreen().catch(() => viewer.close());
       else viewer.close();
     }
 
@@ -288,8 +307,13 @@
       link.setAttribute('aria-haspopup', 'dialog');
       link.title = 'View PDF slides in full screen';
     });
-    stage.addEventListener('fullscreenchange', () => {
-      if (!document.fullscreenElement && viewer.open) viewer.close();
+    document.addEventListener('fullscreenchange', () => {
+      if (document.fullscreenElement === root && viewer.open) {
+        presenting = true;
+      } else if (presenting) {
+        presenting = false;
+        viewer.close();
+      }
     });
     viewer.addEventListener('cancel', e => { e.preventDefault(); exit(); });
     viewer.addEventListener('close', () => { clearTimeout(hideTimer); touchX = null; });
@@ -300,8 +324,8 @@
     for (const button of page.querySelectorAll('[data-go]')) {
       button.onclick = () => show(Number(button.dataset.go));
     }
-    stage.addEventListener('keydown', e => {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+    document.addEventListener('keydown', e => {
+      if (!viewer.open || e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
       wake();
       if (e.key === 'Escape') { e.preventDefault(); exit(); return; }
       if (!slides) return;
