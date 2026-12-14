@@ -98,12 +98,21 @@
     #tools [hidden] { display: none; }
     #tools #exit { background: #ffcf65; color: #122b46; }
     #count { font-variant-numeric: tabular-nums; text-align: center; min-width: 6.4em; }
+    #tip {
+      position: absolute; bottom: calc(100% + .5rem); left: 50%; transform: translateX(-50%);
+      padding: .45rem .7rem; background: #081d2e; border-radius: .45rem;
+      white-space: normal; text-align: center; width: min(92vw, 25rem);
+    }
     #message { position: absolute; margin: 1rem; text-align: center; }
     #screen.idle #tools:not(:focus-within) { opacity: 0; pointer-events: none; }
     #screen.idle { cursor: none; }
     @media (max-width: 455px) {
       #tools { font-size: .82rem; gap: 0; }
       #tools :is(a,button) { padding-inline: .4rem; min-width: 38px; }
+    }
+    @media (max-width: 350px) {
+      #tools { font-size: .75rem; padding-inline: .15rem; }
+      #tools :is(a,button) { padding-inline: .22rem; min-width: 36px; }
     }
     @media (prefers-reduced-motion: reduce) { #tools { transition: none; } }
   </style>
@@ -188,6 +197,7 @@
       </div>
       <p id="message" role="status">Loading slides…</p>
       <div id="tools" role="group" aria-label="Presentation controls">
+        <span id="tip" role="status" hidden></span>
         <button class="turn" id="back" aria-label="Previous slide" disabled>←</button>
         <span id="count" aria-live="polite" aria-atomic="true"></span>
         <button class="turn" id="forward" aria-label="Next slide" disabled>→</button>
@@ -229,7 +239,8 @@
       stage.classList.remove('idle');
       clearTimeout(hideTimer);
       if (!page.hidden) hideTimer = setTimeout(() => {
-        if (!controls.matches(':hover, :focus-within')) stage.classList.add('idle');
+        if (!controls.matches(':focus-within') &&
+            !(matchMedia('(hover: hover)').matches && controls.matches(':hover'))) stage.classList.add('idle');
       }, 2400);
     }
 
@@ -264,19 +275,28 @@
 
     const root = document.documentElement, retry = get('retry');
     let presenting = false;
-    async function expand() {
+    async function expand(manual = false) {
       retry.hidden = true;
+      get('tip').hidden = true;
       if (!root.requestFullscreen || !document.fullscreenEnabled) return;
       try {
         await root.requestFullscreen();
-      } catch (error) {
+      } catch {
         // The fitted viewer stays usable if the browser declines full screen.
-        console.warn('Slide viewer using window mode:', error.message);
+        if (!viewer.open) return;
         retry.hidden = false;
+        if (manual) {
+          const tip = get('tip');
+          tip.textContent = /Windows/.test(navigator.userAgent)
+            ? 'Full screen was blocked. Press F11 to toggle browser full screen.'
+            : 'Full screen was blocked. Use your browser’s full-screen control.';
+          tip.hidden = false;
+          setTimeout(() => { tip.hidden = true; }, 5200);
+        }
         wake();
       }
     }
-    retry.onclick = () => { stage.focus(); expand(); };
+    retry.onclick = () => { stage.focus(); expand(true); };
 
     function openViewer(e) {
       if (e.button !== 0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
@@ -319,8 +339,8 @@
     viewer.addEventListener('close', () => { clearTimeout(hideTimer); touchX = null; });
     get('exit').onclick = exit;
     slide.onerror = unavailable;
-    back.onclick = () => show(current - 1);
-    forward.onclick = () => show(current + 1);
+    back.onclick = e => { if (e.detail) stage.focus(); show(current - 1); };
+    forward.onclick = e => { if (e.detail) stage.focus(); show(current + 1); };
     for (const button of page.querySelectorAll('[data-go]')) {
       button.onclick = () => show(Number(button.dataset.go));
     }
