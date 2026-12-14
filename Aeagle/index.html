@@ -46,7 +46,19 @@
       .hero-grid { gap: 1.7rem; }
       .steps { gap: 1.2rem; }
     }
-  .outline{padding-block:2.5rem 0}.outline ol{padding-left:1.5rem;max-width:45rem}.outline li{padding:.4rem 0}.outline a{font-weight:650}.outline span{white-space:nowrap;color:var(--muted);font-size:.9rem;margin-left:.6rem}.copyright{border-top:1px solid var(--line);padding:1rem 0;color:var(--muted);font-size:.82rem;text-align:center}.hero .copyright-intro{font-size:.82rem;line-height:1.5;color:var(--muted);margin:.9rem 0 0}</style>
+    .outline { padding-block: 2.5rem 0; }
+    .outline .outlook { margin-top: .7rem; font-style: italic; }
+    .outline ol { padding-left: 1.5rem; max-width: 48rem; margin: 1rem 0 0; }
+    .outline li { padding: .55rem 0; }
+    .outline li::marker { font-weight: 650; }
+    .outline a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem 1rem; font-weight: 650; }
+    .outline span { white-space: nowrap; color: var(--muted); font-size: .9rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .outline p { color: var(--muted); }
+    .outline li p { margin-top: .2rem; }
+    @media (max-width: 32rem) {
+      .outline a { flex-direction: column; }
+    }
+    .copyright{border-top:1px solid var(--line);padding:1rem 0;color:var(--muted);font-size:.82rem;text-align:center}.hero .copyright-intro{font-size:.82rem;line-height:1.5;color:var(--muted);margin:.9rem 0 0}</style>
 </head>
 <body>
   <header><div class="wrap"><a class="brand" href="/" aria-label="Sean Miro’s portfolio"><span class="monogram" aria-hidden="true">SM</span> Sean Miro</a></div></header>
@@ -68,7 +80,32 @@
         <figcaption>Sean Miro &nbsp;·&nbsp; December 21, 2026 &nbsp;·&nbsp; 21-slide PDF</figcaption>
       </figure>
     </div></section>
-    <nav class="wrap outline" aria-labelledby="guide-title"><h2 id="guide-title">The five interview questions</h2><ol><li><a href="member-solutions-center.pdf?v=3258548e#page=3">AI and the service model</a> <span>Slides 3–7</span></li><li><a href="member-solutions-center.pdf?v=3258548e#page=8">Roles, skills and training</a> <span>Slides 8–9</span></li><li><a href="member-solutions-center.pdf?v=3258548e#page=10">Leading adoption</a> <span>Slides 10–11</span></li><li><a href="member-solutions-center.pdf?v=3258548e#page=12">Opportunities, challenges and risks</a> <span>Slides 12–14</span></li><li><a href="member-solutions-center.pdf?v=3258548e#page=15">Roadmap and measures</a> <span>Slides 15–18</span></li></ol></nav>
+    <nav class="wrap outline" aria-labelledby="guide-title">
+      <h2 id="guide-title">My Vision for the Member Solutions Center</h2>
+      <p class="outlook">Looking ahead over the next three to five years.</p>
+      <ol>
+        <li>
+          <a href="member-solutions-center.pdf?v=3258548e#page=3">The Future of Member Service <span>Slides 3–7</span></a>
+          <p>How AI and emerging technologies will shape our service model.</p>
+        </li>
+        <li>
+          <a href="member-solutions-center.pdf?v=3258548e#page=8">Developing Our Workforce <span>Slides 8–9</span></a>
+          <p>How roles, skills and training will evolve.</p>
+        </li>
+        <li>
+          <a href="member-solutions-center.pdf?v=3258548e#page=10">Leading Through Change <span>Slides 10–11</span></a>
+          <p>How we drive adoption while preserving an exceptional member experience.</p>
+        </li>
+        <li>
+          <a href="member-solutions-center.pdf?v=3258548e#page=12">Opportunities, Challenges and Risks <span>Slides 12–14</span></a>
+          <p>How we balance innovation with responsible transformation.</p>
+        </li>
+        <li>
+          <a href="member-solutions-center.pdf?v=3258548e#page=15">Bringing the Vision to Life <span>Slides 15–18</span></a>
+          <p>Our strategic priorities, milestones and measures of success.</p>
+        </li>
+      </ol>
+    </nav>
     <section id="pilot" class="wrap" aria-labelledby="pilot-title">
       <h2 id="pilot-title">The first 90 days on the floor</h2>
       <p class="pilot-lead">Start with one public question about joining or applying for a home equity loan. Give visitors a clear answer and a choice to speak with Lending, then check whether requested callbacks happen on time.</p>
