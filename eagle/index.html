@@ -42,6 +42,35 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#102c47;color:white;hei
 /* The printed handout and the projected opening share the same QR destination. */
 .phone-qr{position:absolute;inset:16%;width:68%;height:68%;border-radius:5%}
 @media(max-width:780px){.phone-qr{display:none}}
+/* Slide 5 lets the presenter change hours without losing the member's question. */
+#s5 .hours,#s5 .loan-head{display:flex;align-items:center;gap:.42rem;flex-wrap:wrap}
+#s5 .hours{margin:.82rem 0}
+#s5 .hours button,#s5 .choices button{font-size:max(.81rem,14px);padding:.52em .8em}
+#s5 .minor{border-top:1px solid #b2cfd1;padding-top:.72rem}
+#s5 .loan-head{justify-content:space-between}
+#s5 .chat{align-self:center;padding:.76rem 1rem 1rem;min-width:0}
+#s5 .bubble{padding:.62em .88em;line-height:1.38;margin:.52rem 0;overflow-wrap:anywhere}
+#s5 ol{margin:.12em 0 .62em;padding-left:1.3em}
+#s5 li+li{margin-top:.3em}
+#s5 li::marker{font-weight:700;color:var(--teal)}
+#s5 button{scroll-margin-bottom:calc(var(--bar) + 12px)}
+#s5 #loanRestart{font-size:max(.76rem,14px);padding:.4em .25em;border:none;text-decoration:underline;text-underline-offset:.2em;color:var(--teal);min-height:34px}
+#conversation{scroll-margin-block:.65rem calc(var(--bar) + .8rem)}
+#conversation:focus{outline:none}
+#conversation:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:.4rem}
+@media(max-width:1000px){
+  #s5 .hours button{padding:.6em}
+  #s5 .side{padding:1rem}
+}
+@media(max-width:780px){
+  #s5 .pair{gap:.7rem;margin-top:.88rem}
+  #s5 .side,#s5 .chat{padding:.8rem}
+  #s5 .hours{margin:.64rem 0}
+  #s5 .chat .eyebrow{font-size:.62rem;letter-spacing:.06em}
+  #s5 .side .minor{font-size:.8rem}
+  #s5 .choices button{flex:1 1 auto}
+  #s5 .hours button,#s5 .choices button{min-height:44px}
+}
 </style></head>
 <body data-dark="true"><div id="stage">
 <header><div class="line"><div class="presenter"><span>SM</span>Sean Miro<a class="deck" href="/Aeagle/" target="_blank" rel="noopener nofollow" aria-label="Open the PDF and slide guide in a new tab">Slides &amp; PDF</a></div><div class="client">Prepared for <img src="data:image/png;base64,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" class="regular" alt="American Eagle Financial Credit Union"><img src="data:image/png;base64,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" class="reverse" alt="American Eagle Financial Credit Union"></div></div></header>
@@ -51,7 +80,21 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#102c47;color:white;hei
 <section id="s2" aria-labelledby="h2" class="page map" hidden><div class="inside"><div class="kicker">Today’s discussion</div><h2 id="h2" tabindex="-1">My Vision for the Member Solutions Center</h2><p class="intro">Looking ahead over the next three to five years.</p><div class="pair"><aside class="quote"><b class="eyebrow">Our opening question</b><blockquote>Which requests can a member finish with AI, and where would a conversation with a person make the outcome better?</blockquote></aside><div><div class="agenda"><button data-page="3"><b>1</b><span><strong>The Future of Member Service</strong><small>How AI and emerging technologies will shape our service model.</small></span><em>Slides 3–7</em></button><button data-page="8"><b>2</b><span><strong>Developing Our Workforce</strong><small>How roles, skills and training will evolve.</small></span><em>Slides 8–9</em></button><button data-page="10"><b>3</b><span><strong>Leading Through Change</strong><small>How we drive adoption while preserving an exceptional member experience.</small></span><em>Slides 10–11</em></button><button data-page="12"><b>4</b><span><strong>Opportunities, Challenges and Risks</strong><small>How we balance innovation with responsible transformation.</small></span><em>Slides 12–14</em></button><button data-page="15"><b>5</b><span><strong>Bringing the Vision to Life</strong><small>Our strategic priorities, milestones and measures of success.</small></span><em>Slides 15–18</em></button><button class="endrow" data-page="19"><b>→</b><span><strong>Two case exercises and a leadership decision</strong></span><em>Slides 19–21</em></button></div></div></div></div></section>
 <section id="s3" aria-labelledby="h3" class="page " hidden><div class="inside"><div class="kicker">1   |   The Future of Member Service</div><h2 id="h3" tabindex="-1">The Member Solutions Center in 2030</h2><p class="intro">Give members a quick answer when they want one and a clear path to a person who knows what they’ve already tried.</p><div class="cols c3 "><article><b class="eyebrow">Members</b><h3>An answer or a person</h3><p>Members can finish a routine request after hours. When they need help, they know who will follow up and when.</p></article><article><b class="eyebrow">Team members</b><h3>More time to listen</h3><p>Reps spend less time searching for guidance or writing notes. They build judgment through practice and coaching.</p></article><article><b class="eyebrow">The operation</b><h3>A different mix of work</h3><p>We plan for fewer routine calls and more complex conversations. We check for repeat contacts and missed commitments.</p></article></div><div class="note">Our first pilot would follow one membership question from the first answer through a requested callback.</div></div></section>
 <section id="s4" aria-labelledby="h4" class="page " hidden><div class="inside"><div class="kicker">1   |   The Future of Member Service</div><h2 id="h4" tabindex="-1">Three ways AI can help a member</h2><p class="intro">The same member might type a question, call the automated line or ask a representative for help.</p><div class="cols c3 "><article><b class="eyebrow">Web chat  ·  05</b><h3>Start with AI, day or night</h3><p>AI opens the chat during and after business hours. A member can ask for staff when available or request a callback.</p></article><article><b class="eyebrow">Automated phone line  ·  06</b><h3>Listen for the need</h3><p>Let callers explain what they need in their own words. Answer securely or connect them to the right team.</p></article><article><b class="eyebrow">Live representative  ·  07</b><h3>Find the right guidance</h3><p>AI retrieves the approved procedure. The rep checks that it fits, listens for exceptions and explains the next step.</p></article></div><div class="note">We’d test speed, accuracy and first-contact resolution, then use time freed up for complex work and training.</div></div></section>
-<section id="s5" aria-labelledby="h5" class="page demo" hidden><div class="inside"><div class="kicker">1   |   The Future of Member Service</div><h2 id="h5" tabindex="-1">A future member asks about a home equity loan</h2><div class="pair"><aside class="side"><h3>Where should the conversation lead?</h3><p>Explain how to join. Give a clear next step. Ask permission before passing the request to Lending.</p><p class="minor">This example uses sample details. It collects no information and makes no lending decision.</p></aside><div><div class="chat"><div class="eyebrow">Member chat &nbsp; · &nbsp; Illustrative experience</div><div id="conversation" aria-live="polite" aria-atomic="true"></div><div class="choices" id="choices"></div></div></div></div></div></section>
+<section id="s5" aria-labelledby="h5" class="page demo" hidden><div class="inside"><div class="kicker">1   |   The Future of Member Service</div><h2 id="h5" tabindex="-1">A future member asks about a home equity loan</h2><div class="pair"><aside class="side">
+  <h3 id="hoursTitle">When does the chat happen?</h3>
+  <div class="hours" role="group" aria-labelledby="hoursTitle">
+    <button type="button" data-hours="after" aria-pressed="true">After hours</button>
+    <button type="button" data-hours="open" aria-pressed="false">Business hours</button>
+  </div>
+  <p id="hoursNote"></p>
+  <p class="minor">Illustrative chat only. All contact details are fictional. Nothing is collected or sent.</p>
+</aside>
+<div class="chat">
+  <div class="loan-head"><div class="eyebrow" id="hoursLabel"></div><button type="button" id="loanRestart">Start again</button></div>
+  <div id="conversation" tabindex="-1" aria-live="polite" aria-atomic="true"></div>
+  <div class="choices" id="choices"></div>
+</div>
+</div></div></section>
 <section id="s6" aria-labelledby="h6" class="page " hidden><div class="inside"><div class="kicker">1   |   The Future of Member Service</div><h2 id="h6" tabindex="-1">The caller can say what they need</h2><p class="intro">The automated phone line opens with “How can I help you today?”</p><div class="choicepanel "><div class="options" role="group" aria-label="Caller requests"><button class="option" aria-pressed="true">“What’s my checking balance?”</button><button class="option" aria-pressed="false">“What’s the status of my loan application?”</button><button class="option" aria-pressed="false">“I don’t recognize a debit card charge.”</button><button class="option" aria-pressed="false">“I want to speak to someone.”</button></div><div class="answers" aria-live="polite"><div ><h3>Verify, then answer</h3><p>The phone system takes the caller through identity verification. Once verified, the banking system supplies the available balance and the voice reads it back. The caller can finish without waiting for a representative.</p></div><div hidden><h3>Read the verified status</h3><p>After verification, read the actual status from the account system. If the system shows approval, the caller might hear “Your loan was approved, and your check is scheduled to be mailed within two business days.” If the status is missing or unclear, bring in a person.</p></div><div hidden><h3>Route to the card disputes team</h3><p>“I’ll connect you with the team that handles card disputes.” Pass along the reason for calling so the specialist can pick up there and complete any required checks.</p></div><div hidden><h3>Honor the request</h3><p>Honor the request and route the caller to a member services representative. If the system misunderstood an earlier request, clarify once without sending the member back to the beginning of the phone menu, then offer keypad input or a person.</p></div></div></div><div class="note">Natural-language routing lets the caller describe the need. If it’s unclear, ask once, then offer keypad input or a person.</div></div></section>
 <section id="s7" aria-labelledby="h7" class="page " hidden><div class="inside"><div class="kicker">1   |   The Future of Member Service</div><h2 id="h7" tabindex="-1">What AI does while the representative listens</h2><p class="intro">A member says the recovery code went to an old phone.</p><div class="pair"><aside class="side"><h3>What the rep sees</h3><p>The approved recovery guide, its source and the steps already tried.</p><h3>What the rep owns</h3><p>Verify identity, check the exception and explain the next step. Review the note before saving it.</p></aside><div><div class="chat"><div class="eyebrow">Sign-in help &nbsp; · &nbsp; Illustrative experience</div><div id="recovery" aria-live="polite"></div><div class="choices" id="recoveryActions"></div></div></div></div></div></section>
 <section id="s8" aria-labelledby="h8" class="page " hidden><div class="inside"><div class="kicker">2   |   Developing Our Workforce</div><h2 id="h8" tabindex="-1">A career path from Tier 1 through Tier 3</h2><p class="intro">Reps build judgment through practice, live coaching and progressively harder cases.</p><div class="pair"><aside class="side"><h3>Who makes that possible?</h3><p><strong>Supervisors</strong> observe live cases and sign off on readiness.</p><p><strong>Knowledge owners</strong> keep answers current.</p><p><strong>Workforce Planning</strong> protects coaching and specialist coverage across shifts.</p></aside><div><div class="tabs" id="tiers" role="group" aria-label="Explore the tier progression"><button class="switch" type="button" data-tier="1" aria-pressed="true">Tier 1</button><button class="switch" type="button" data-tier="2" aria-pressed="false">Tier 2</button><button class="switch" type="button" data-tier="3" aria-pressed="false">Tier 3</button></div><article class="panel" id="tierPanel" aria-live="polite"><h3>Learn the fundamentals</h3><p>Recognize routine requests, check the approved source and hear when a detail changes the next step.</p></article></div></div></div></section>
@@ -83,11 +126,108 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#102c47;color:white;hei
 const $=id=>document.getElementById(id);
 function mark(selector,key,value){document.querySelectorAll(selector).forEach(el=>el.setAttribute("aria-pressed",String(el.dataset[key]===value)));}
 function element(tag,text,cls){const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el;}
+// The presenter can replay any question with or without live coverage.
+// All turns and contact choices are scripted. There are no forms or requests.
+const loanTopics={
+ loan:"Joining and a home equity loan for a kitchen remodel",
+ steps:"Membership and home equity application steps",
+ payments:"Monthly payments on a home equity loan",
+ stuck:"Home equity application stuck at the property address"
+};
+let loanHours="after", loanQuestion="loan";
+function loanTurn(id){
+ const open=loanHours==="open";
+ if(Object.hasOwn(loanTopics,id))loanQuestion=id;
+ const call=["Ask Lending to call","callback"];
+ const live=["Chat with a representative","liveChat"];
+ const email=["Email me","email"];
+ const help=open?[live,call]:[call,email];
+ const done=[open?"I’m all set":"No thanks","done"];
+ const back=["Back to steps","steps"];
+ const again=["Show the next steps","steps"];
+ const assistant="Virtual assistant";
+ const followUp=open
+  ?"Do you have any other questions? If I can’t help, I can bring a representative into this chat."
+  :"Our team is offline. If you pause or run into trouble, would you like Lending to call or email you the next business day?";
+ const questions=[["How do payments work?","payments"],["I’m stuck applying","stuck"]];
+ switch(id){
+  case "loan":return {
+   visitor:"I’m interested in joining. What does it take? I’m also looking into a home equity loan for a kitchen remodel.",
+   role:assistant,
+   text:"You may qualify based on where you live, work, worship or go to school. There are other ways to join, too. A home equity loan lets you borrow a lump sum against your home. Would you like to see the steps?",
+   options:open?[again,call,live]:[again,call]
+  };
+  case "steps":return {
+   role:assistant,
+   steps:["To join, check the eligibility criteria and choose “Become a Member” to get started online.",
+          "For your remodel, go to “Home Equity Loan” to review rates. Select “Apply Now” when you’re ready."],
+   text:followUp,
+   options:[...questions,...help,done]
+  };
+  case "payments":return {
+   visitor:"How would payments work for my kitchen remodel?",
+   role:assistant,
+   text:"You’d receive the money in one lump sum. The interest rate and monthly payments are fixed. "+followUp,
+   options:[questions[1],...help,back,done]
+  };
+  case "stuck":return {
+   visitor:"I entered my property address, but the application won’t let me continue.",
+   role:assistant,
+   text:open
+    ?"I can’t see your application here. Would you like a representative to join this chat? I can share where you got stuck so you won’t need to repeat it."
+    :"I can’t see your application here. Our team is offline, but I can ask Lending to help with the address step the next business day. Would you prefer a call or an email?",
+   options:[...help,back,done]
+  };
+  case "liveChat":return {
+   role:"Live representative · example",
+   text:{
+    loan:"Hi, I see you’re thinking about joining and planning a kitchen remodel. Would you like to start with membership or the loan?",
+    steps:"Hi, I see you’ve reviewed the steps for joining and applying for a home equity loan. Which step can I help with?",
+    payments:"Hi, I see you’re looking at monthly payments for your remodel. What would you like to know about how the payments work?",
+    stuck:"Hi, I see your home equity application stopped at the property address. Let’s work through it together. What message appears below that field?"
+   }[loanQuestion],
+   options:[back,["End chat","done"]]
+  };
+  case "callback":
+  case "email":{
+   const phone=id==="callback";
+   return {
+    role:assistant,
+    text:phone
+     ?"What’s the best number and time to reach you? May I share these details and your question with Lending for a call?"
+     :"What’s the best email address for you? May I share your name, email and question with Lending so they can send you the next steps?",
+    fields:[["Name","Jamie Example"],phone?["Callback number","860-555-0142"]:["Email","jamie@example.com"],
+            [phone?"Best time":"Expected reply","Next business morning"],["Topic",loanTopics[loanQuestion]]],
+    options:[phone?["Yes, request a call","confirmed"]:["Yes, request an email","emailed"],["Keep exploring",loanQuestion],["No thanks","done"]]
+   };
+  }
+  case "confirmed":
+  case "emailed":return {
+   role:"Simulated confirmation",
+   text:"Lending will "+(id==="confirmed"?"call":"email")+" you the next business morning "+(loanQuestion==="stuck"?"to help with the address step.":"about your home equity question."),
+   options:[back]
+  };
+  case "done":return {
+   role:assistant,text:"Thanks for chatting. You can come back whenever you’re ready. No follow-up was requested.",
+   options:[back]
+  };
+ }
+}
+function setLoanHours(hours){
+ loanHours=hours;
+ mark("[data-hours]","hours",hours);
+ $("hoursLabel").textContent="Member chat · "+(hours==="open"?"Business hours":"After hours");
+ $("hoursNote").textContent=hours==="open"
+  ?"Ask what else the member needs. If the assistant can’t resolve it, a representative can join the same chat and pick up where the member left off."
+  :"Offer a call or email before someone leaves an unfinished application. With their permission, Lending gets the question and a time to follow up.";
+ chatView(loanQuestion);
+}
+document.querySelectorAll("[data-hours]").forEach(b=>b.addEventListener("click",()=>{
+ if(b.dataset.hours!==loanHours)setLoanHours(b.dataset.hours);
+}));
+$("loanRestart").addEventListener("click",()=>chatView("loan",true));
+
 const chats={
- loan:{"visitor":"I’m interested in joining. What does it take? I’m also looking into a home equity loan for a kitchen remodel.","role":"Virtual assistant","text":"You may qualify based on where you live, work, worship or go to school. There are other ways to join, too. A home equity loan lets you borrow a lump sum against your home. I can show you the joining and loan steps, or you can ask Lending to call.","options":[["Show the next steps","steps"],["Ask Lending to call","callback"]]},
- steps:{"role":"Virtual assistant","text":"Start by checking the published membership criteria and how to join online. The home equity loan page explains the loan and links to the application. You can explore both without leaving contact details.","options":[["Ask Lending to call","callback"],["Start again","loan"]]},
- callback:{"role":"Callback preview","text":"In the proposed flow, we’d ask permission to pass your name, callback number, preferred time and loan topic to Lending. This demo uses sample details only. Nothing is sent or saved.","fields":[["Name","Jamie Example"],["Callback number","860-555-0142"],["Best time","Tomorrow morning"],["Topic for Lending","Home equity loan for a kitchen remodel"]],"options":[["Preview callback confirmation","confirmed"],["Keep exploring","steps"]]},
- confirmed:{"role":"Simulated confirmation","text":"This is how a confirmation would look: “Lending has your request about a home equity loan for your kitchen remodel. In this example, expect a call tomorrow morning.” No real callback has been requested.","options":[["Start again","loan"]]},
  login:{role:"Virtual assistant",text:"I can help you get back into online banking. Let’s start with secure recovery.",options:[["Continue with recovery","recover"]]},
  recover:{role:"Secure banking system",text:"On the sign-in page, choose “Forgot Username” or “Forgot Password,” then follow the prompts to verify your identity. If you receive a one-time code, enter it only on the secure recovery screen. Still need help?",options:[["Speak to a person","rep"],["Start again","login"]]},
  rep:{role:"Representative",text:"“I can help you get back in. I see the recovery code went to your old number. Let’s check your next step together.” The rep receives permitted context, follows the approved checks and uses AI to find the current recovery guide.",options:[["Start again","login"]]}
@@ -95,13 +235,18 @@ const chats={
 
 function chatView(id,focus=false){
  const recoveryMode=["login","recover","rep"].includes(id);
- const val=chats[id];
+ const val=recoveryMode?chats[id]:loanTurn(id);
  function bubble(role,text,cls="bubble"){
   const box=element("div","",cls);
   box.append(element("em",role),document.createTextNode(text));
   return box;
  }
  const box=bubble(val.role,val.text);
+ if(val.steps){
+  const list=element("ol");
+  for(const step of val.steps)list.append(element("li",step));
+  box.insertBefore(list,box.lastChild);
+ }
  if(val.fields){
   const dl=element("dl","","demo-fields");
   for(const [label,value] of val.fields){
@@ -113,7 +258,11 @@ function chatView(id,focus=false){
  c.replaceChildren(...(val.visitor?[bubble("Prospective member",val.visitor,"bubble visitor"),box]:[box]));
  const next=val.options.map(([label,step])=>{const b=element("button",label,"choice");b.type="button";b.addEventListener("click",()=>chatView(step,true));return b;});
  $(recoveryMode?"recoveryActions":"choices").replaceChildren(...next);
- if(focus){c.tabIndex=-1;c.focus({preventScroll:true});}
+ if(focus){
+  c.tabIndex=-1;
+  c.focus({preventScroll:true});
+  if(!recoveryMode)c.scrollIntoView({block:"nearest"});
+ }
 }
 const tiers={
  "1":["Learn the fundamentals","Recognize a routine request, check the approved source and spot a detail that changes the next step.","Practice","Rehearse a worn-card request, then hear the same request with a recent address change. Take selected live calls with a coach.","Ready when","The rep checks identity, pauses on the exception and explains the right handoff on a fresh case without AI prompts."],
@@ -129,7 +278,7 @@ function wire(selector,key,panel,items){document.querySelectorAll(selector).forE
 function calc(n){const calls=100-n,minutes=800-4*n;const costPerMinute=22.5*1.4/0.70/60;return {calls,minutes,avg:(minutes/calls).toFixed(1),saved:4*n,laborAvg:minutes*costPerMinute/calls,released:4*n*costPerMinute,remaining:minutes*costPerMinute};}
 function redraw(){const n=Number($("auto").value),v=calc(n);$("resolved").textContent=n+" of 60";$("auto").setAttribute("aria-valuetext",n+" of 60 routine calls");$("humanCalls").textContent=v.calls;$("humanMinutes").textContent=v.minutes;$("average").textContent=v.avg;$("capacity").textContent=v.saved;$("laborAvg").textContent="$"+v.laborAvg.toFixed(2);$("laborReleased").textContent="$"+Math.round(v.released);$("laborRemaining").textContent="$"+Math.round(v.remaining);}
 
-wire("[data-tier]","tier","tierPanel",tiers);wire("[data-year]","year","phase",phases);$("auto").addEventListener("input",redraw);chatView("loan");chatView("login");redraw();
+wire("[data-tier]","tier","tierPanel",tiers);wire("[data-year]","year","phase",phases);$("auto").addEventListener("input",redraw);setLoanHours("after");chatView("login");redraw();
 
 const pictures=JSON.parse($('images').textContent);
 const pages=[...document.querySelectorAll('.page')];
