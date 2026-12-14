@@ -50,9 +50,22 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#102c47;color:white;hei
 #s5 .loan-head{justify-content:space-between}
 #s5 .chat{align-self:center;padding:.76rem 1rem 1rem;min-width:0}
 #s5 .bubble{padding:.62em .88em;line-height:1.38;margin:.52rem 0;overflow-wrap:anywhere}
-#s5 ol{margin:.12em 0 .62em;padding-left:1.3em}
-#s5 li+li{margin-top:.3em}
-#s5 li::marker{font-weight:700;color:var(--teal)}
+#s5 .bubble p{font-size:inherit;color:inherit;text-wrap:initial}
+#s5 .bubble p+p{margin-top:.55em}
+#s5 .bubble a{color:var(--blue);font-weight:700;text-underline-offset:.14em;text-decoration:underline;scroll-margin-block:1rem calc(var(--bar) + 1rem)}
+#s5 .bubble a::after{content:"\00a0↗";font-size:.86em}
+#s5 .bubble a:hover{color:var(--navy)}
+#s5 .bubble a:focus-visible{outline:3px solid #a26000;outline-offset:2px;border-radius:2px}
+#s5 .join-note{font-size:.92rem;margin-top:.65em}
+#s5 .join-note strong{color:var(--navy)}
+#s5 .bubble .loan-offer{margin-top:.56em}
+@media(min-width:901px){
+ #s5 .pair{grid-template-columns:minmax(0,37fr) minmax(0,63fr);margin-top:var(--gap)}
+}
+@media(min-width:781px) and (max-height:770px){
+ #s5 .bubble{font-size:max(.89rem,15px);line-height:1.32}
+ #s5 .side{padding:1.1rem}
+}
 #s5 button{scroll-margin-bottom:calc(var(--bar) + 12px)}
 #s5 #loanRestart{font-size:max(.76rem,14px);padding:.4em .25em;border:none;text-decoration:underline;text-underline-offset:.2em;color:var(--teal);min-height:34px}
 #conversation{scroll-margin-block:.65rem calc(var(--bar) + .8rem)}
@@ -87,7 +100,8 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#102c47;color:white;hei
     <button type="button" data-hours="open" aria-pressed="false">Business hours</button>
   </div>
   <p id="hoursNote"></p>
-  <p class="minor">Illustrative chat only. All contact details are fictional. Nothing is collected or sent.</p>
+  <p class="join-note"><strong>If they join first,</strong> ask permission to follow up once using their new account contact details. Skip the reminder if they start applying.</p>
+  <p class="minor">This demo collects no information. Links open American Eagle’s site in a new tab.</p>
 </aside>
 <div class="chat">
   <div class="loan-head"><div class="eyebrow" id="hoursLabel"></div><button type="button" id="loanRestart">Start again</button></div>
@@ -126,8 +140,45 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#102c47;color:white;hei
 const $=id=>document.getElementById(id);
 function mark(selector,key,value){document.querySelectorAll(selector).forEach(el=>el.setAttribute("aria-pressed",String(el.dataset[key]===value)));}
 function element(tag,text,cls){const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el;}
-// The presenter can replay any question with or without live coverage.
-// All turns and contact choices are scripted. There are no forms or requests.
+// Links go straight to American Eagle. The demonstration keeps no member data.
+const loanResources={
+ join:{label:"Become a Member",url:"https://openaccount.americaneagle.org/americaneagle/oa/default.aspx"},
+ eligibility:{label:"Other ways to qualify",url:"https://www.americaneagle.org/member-benefits"},
+ equity:{label:"Home Equity Loan",url:"https://www.americaneagle.org/loans/home-equity-loans/home-equity-loan"}
+};
+function resourceParagraph(parts){
+ const paragraph=element("p");
+ for(const part of parts){
+  if(typeof part==="string"){paragraph.append(document.createTextNode(part));continue;}
+  const link=element("a",part.label);
+  link.href=part.url;
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+  link.setAttribute("aria-label",part.label+" (opens American Eagle in a new tab)");
+  paragraph.append(link);
+ }
+ return paragraph;
+}
+
+// These are illustrative outcomes, not events from the credit union.
+function followUpExample(byPhone,joinedOnly){
+ const channel=byPhone?"call":"email";
+ const contact=byPhone?"Phone number from account opening":"Email address from account opening";
+ const fields=[["Interest","Home equity loan for a kitchen remodel"],["Contact",contact]];
+ if(joinedOnly)return {
+  role:"Lending follow-up · example",
+  text:"It’s the next business day. The member joined and hasn’t started a loan application. Lending can "+channel+" once, as requested, to offer help getting started.",
+  fields,
+  options:[["What if they applied?","applied"],["Back to steps","steps"]]
+ };
+ return {
+  role:"Follow-up preference · example",
+  text:"You’ve asked for one "+channel+" if you join and haven’t started your loan application by the next business day.",
+  fields,
+  options:[["Joined without applying",byPhone?"joinedPhone":"joinedEmail"],["Application started","applied"],["Cancel follow-up","done"]]
+ };
+}
+
 const loanTopics={
  loan:"Joining and a home equity loan for a kitchen remodel",
  steps:"Membership and home equity application steps",
@@ -138,6 +189,7 @@ let loanHours="after", loanQuestion="loan";
 function loanTurn(id){
  const open=loanHours==="open";
  if(Object.hasOwn(loanTopics,id))loanQuestion=id;
+ const later=["Follow up if I join","joinInterest"];
  const call=["Ask Lending to call","callback"];
  const live=["Chat with a representative","liveChat"];
  const email=["Email me","email"];
@@ -147,28 +199,49 @@ function loanTurn(id){
  const again=["Show the next steps","steps"];
  const assistant="Virtual assistant";
  const followUp=open
-  ?"Do you have any other questions? If I can’t help, I can bring a representative into this chat."
-  :"Our team is offline. If you pause or run into trouble, would you like Lending to call or email you the next business day?";
+  ?"Do you have any other questions? I can bring a representative into this chat."
+  :"Our team is offline. Would you like a call or email from Lending the next business day?";
  const questions=[["How do payments work?","payments"],["I’m stuck applying","stuck"]];
  switch(id){
-  case "loan":return {
+case "loan":return {
    visitor:"I’m interested in joining. What does it take? I’m also looking into a home equity loan for a kitchen remodel.",
    role:assistant,
-   text:"You may qualify based on where you live, work, worship or go to school. There are other ways to join, too. A home equity loan lets you borrow a lump sum against your home. Would you like to see the steps?",
-   options:open?[again,call,live]:[again,call]
+   paragraphs:[
+    ["You qualify if you live, work, worship or attend school in Hartford, Middlesex, New Haven or Tolland County in CT, or Hampden County in MA. ",loanResources.eligibility],
+    ["You can open a membership savings account with $5. ",loanResources.join],
+    ["For your remodel, a ",loanResources.equity," provides a lump sum at a fixed rate. Opening a loan also makes you a member."]
+   ],
+   options:open?[again,call,live,later]:[again,call,later]
   };
   case "steps":return {
    role:assistant,
-   steps:["To join, check the eligibility criteria and choose “Become a Member” to get started online.",
-          "For your remodel, go to “Home Equity Loan” to review rates. Select “Apply Now” when you’re ready."],
+   paragraphs:[
+    ["Select ",loanResources.join,", then “I am new here.” Open membership savings with $5. You can qualify through work, school, worship or residence in Hartford, Middlesex, New Haven or Tolland County in CT, or Hampden County in MA. ",loanResources.eligibility],
+    ["For your remodel, see ",loanResources.equity," for rates or select “Apply Now.” This fixed-rate loan is available for owner-occupied single-family homes and condos in CT or MA."]
+   ],
    text:followUp,
-   options:[...questions,...help,done]
+   options:[...questions,later,...help,done]
+  };
+  case "joinInterest":return {
+   visitor:"I’m ready to join, but I might finish planning my remodel before I apply for the loan.",
+   role:assistant,
+   text:"May I note your interest in a home equity loan? If you join and haven’t started an application by the next business day, Lending can contact you once using the details you provide when you join. Which would you prefer?",
+   options:[["Yes, call me","optPhone"],["Yes, email me","optEmail"],["No thanks","done"],back]
+  };
+  case "optPhone":return followUpExample(true,false);
+  case "optEmail":return followUpExample(false,false);
+  case "joinedPhone":return followUpExample(true,true);
+  case "joinedEmail":return followUpExample(false,true);
+  case "applied":return {
+   role:"Lending follow-up · example",
+   text:"The member has already started a home equity application. Lending skips the reminder so the member won’t get a duplicate call or email.",
+   options:[back]
   };
   case "payments":return {
    visitor:"How would payments work for my kitchen remodel?",
    role:assistant,
    text:"You’d receive the money in one lump sum. The interest rate and monthly payments are fixed. "+followUp,
-   options:[questions[1],...help,back,done]
+   options:[questions[1],later,...help,back,done]
   };
   case "stuck":return {
    visitor:"I entered my property address, but the application won’t let me continue.",
@@ -218,8 +291,8 @@ function setLoanHours(hours){
  mark("[data-hours]","hours",hours);
  $("hoursLabel").textContent="Member chat · "+(hours==="open"?"Business hours":"After hours");
  $("hoursNote").textContent=hours==="open"
-  ?"Ask what else the member needs. If the assistant can’t resolve it, a representative can join the same chat and pick up where the member left off."
-  :"Offer a call or email before someone leaves an unfinished application. With their permission, Lending gets the question and a time to follow up.";
+  ?"Check for other questions. If the member needs help, a representative can join the chat and pick up where they left off."
+  :"Offer a call or email before the visitor leaves. If they get stuck, tell Lending where they stopped and agree on a time to follow up.";
  chatView(loanQuestion);
 }
 document.querySelectorAll("[data-hours]").forEach(b=>b.addEventListener("click",()=>{
@@ -241,11 +314,10 @@ function chatView(id,focus=false){
   box.append(element("em",role),document.createTextNode(text));
   return box;
  }
- const box=bubble(val.role,val.text);
- if(val.steps){
-  const list=element("ol");
-  for(const step of val.steps)list.append(element("li",step));
-  box.insertBefore(list,box.lastChild);
+ const box=bubble(val.role,val.paragraphs?"":val.text);
+ if(val.paragraphs){
+  for(const parts of val.paragraphs)box.append(resourceParagraph(parts));
+  if(val.text)box.append(element("p",val.text,"loan-offer"));
  }
  if(val.fields){
   const dl=element("dl","","demo-fields");
