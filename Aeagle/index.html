@@ -61,7 +61,51 @@
     @media (max-width: 32rem) {
       .outline a { flex-direction: column; }
     }
-    .copyright{border-top:1px solid var(--line);padding:1rem 0;color:var(--muted);font-size:.82rem;text-align:center}.hero .copyright-intro{font-size:.82rem;line-height:1.5;color:var(--muted);margin:.9rem 0 0}</style>
+    .copyright{border-top:1px solid var(--line);padding:1rem 0;color:var(--muted);font-size:.82rem;text-align:center}.hero .copyright-intro{font-size:.82rem;line-height:1.5;color:var(--muted);margin:.9rem 0 0}
+    .expand-icon { margin-left: .6rem; }
+    html:has(#viewer[open]) { overflow: hidden; }
+    #viewer {
+      position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+      padding: 0; margin: 0; border: 0; color: white; background: #081d2e;
+    }
+    #viewer::backdrop { background: #081d2e; }
+    #screen {
+      display: grid; place-items: center; position: relative; width: 100%; height: 100%;
+      background: #081d2e; outline: none; overflow: hidden; touch-action: pan-y pinch-zoom;
+    }
+    #page {
+      position: relative; width: min(100vw, 172.043vh); width: min(100vw, 172.043dvh);
+      aspect-ratio: 960 / 558;
+    }
+    #page img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    #page a, #page button { position: absolute; background: none; border: 0; padding: 0; cursor: pointer; }
+    #page :is(a,button):hover { outline: 2px solid #da9511; }
+    #tools {
+      position: absolute; left: 50%; transform: translateX(-50%); bottom: max(.7rem,env(safe-area-inset-bottom));
+      display: flex; align-items: center; gap: .25rem; padding: .3rem; border-radius: .8rem;
+      background: #0e2943; border: 1px solid #537084; box-shadow: 0 3px 18px #06111f40;
+      font-size: .92rem; white-space: nowrap; transition: opacity .16s ease;
+    }
+    #tools :is(a,button) {
+      font: inherit; font-weight: 650; border: 0; color: white; cursor: pointer; background: transparent;
+      display: grid; place-items: center; min-height: 44px; min-width: 44px; padding: 0 .7rem;
+      text-decoration: none; border-radius: .5rem;
+    }
+    #tools button.turn { font-size: 1.35rem; line-height: 1; }
+    #tools :is(a,button):hover { background: #265479; }
+    #tools button:disabled { cursor: default; opacity: .45; background: none; }
+    #viewer :is(a,button):focus-visible { outline: 3px solid #ffc95b; outline-offset: 1px; }
+    #tools #exit { background: #ffcf65; color: #122b46; }
+    #count { font-variant-numeric: tabular-nums; text-align: center; min-width: 6.6em; }
+    #message { position: absolute; margin: 1rem; text-align: center; }
+    #screen.idle #tools:not(:focus-within) { opacity: 0; pointer-events: none; }
+    #screen.idle { cursor: none; }
+    @media (max-width: 390px) {
+      #tools { font-size: .82rem; gap: 0; }
+      #tools :is(a,button) { padding-inline: .45rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { #tools { transition: none; } }
+  </style>
 </head>
 <body>
   <header><div class="wrap"><a class="brand" href="/" aria-label="Sean Miro’s portfolio"><span class="monogram" aria-hidden="true">SM</span> Sean Miro</a></div></header>
@@ -72,7 +116,7 @@
         <h1 id="title">The future of the Member Solutions Center</h1>
         <p class="summary">A three- to five-year vision for how AI can help members handle routine requests and give employees more time for the conversations that need their judgment.</p>
         <div class="actions">
-          <a class="button" href="member-solutions-center.pdf?v=3bac73d1" rel="nofollow">View slides (PDF)</a>
+          <a class="button" href="member-solutions-center.pdf?v=3bac73d1" rel="nofollow">View slides (PDF)<svg class="expand-icon" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5M2 13v5h5m6 0h5v-5"/></svg></a>
           <a class="text-link" href="member-solutions-center.pdf?v=3bac73d1" download="AEFCU_Handout.pdf" rel="nofollow">Download handout (PDF)</a>
           <a class="text-link" href="/eagle/" rel="nofollow">Explore the interactive version</a>
           <a class="text-link" href="#pilot">Jump to the 90-day pilot</a>
@@ -125,5 +169,167 @@
     </section>
   </main>
   <footer class="copyright"><div class="wrap">&copy; 2026 Sean Miro. All rights reserved.</div></footer>
+  <dialog id="viewer" aria-label="PDF slide presentation">
+    <div id="screen" tabindex="-1" autofocus>
+      <div id="page" hidden>
+        <img id="slide" alt="" draggable="false">
+        <!-- PDF link rectangles use coordinates relative to the fitted page. -->
+        <a data-on="1" style="left:79.4792%;top:82.6165%;width:17.9167%;height:8.7814%" hidden href="https://seanmiro.com/eagle/" aria-label="Explore the interactive version (opens in a new tab)" target="_blank" rel="noopener nofollow"></a>
+        <a data-on="1" style="left:80.7292%;top:48.5663%;width:15.4167%;height:26.5233%" hidden href="https://seanmiro.com/eagle/" aria-label="Explore the interactive version (opens in a new tab)" target="_blank" rel="noopener nofollow"></a>
+        <button data-on="2" style="left:33.5417%;top:29.2115%;width:61.6667%;height:9.8566%" hidden data-go="3" aria-label="Go to slide 3"></button>
+        <button data-on="2" style="left:33.5417%;top:39.7849%;width:61.6667%;height:9.8566%" hidden data-go="8" aria-label="Go to slide 8"></button>
+        <button data-on="2" style="left:33.5417%;top:50.3584%;width:61.6667%;height:9.8566%" hidden data-go="10" aria-label="Go to slide 10"></button>
+        <button data-on="2" style="left:33.5417%;top:60.9319%;width:61.6667%;height:9.8566%" hidden data-go="12" aria-label="Go to slide 12"></button>
+        <button data-on="2" style="left:33.5417%;top:71.5054%;width:61.6667%;height:9.8566%" hidden data-go="15" aria-label="Go to slide 15"></button>
+        <button data-on="2" style="left:33.5417%;top:82.4373%;width:61.6667%;height:6.8100%" hidden data-go="19" aria-label="Go to slide 19"></button>
+        <a data-on="5" style="left:6.4583%;top:68.8172%;width:11.0461%;height:3.4050%" hidden href="https://openaccount.americaneagle.org/americaneagle/oa/default.aspx" aria-label="Become a Member (opens in a new tab)" target="_blank" rel="noopener nofollow"></a>
+        <a data-on="5" style="left:19.1667%;top:68.8172%;width:10.9729%;height:3.4050%" hidden href="https://www.americaneagle.org/loans/home-equity-loans/home-equity-loan" aria-label="Home Equity Loan (opens in a new tab)" target="_blank" rel="noopener nofollow"></a>
+      </div>
+      <p id="message" role="status">Loading slides…</p>
+      <div id="tools" role="group" aria-label="Presentation controls">
+        <button class="turn" id="back" aria-label="Previous slide" disabled>←</button>
+        <span id="count" aria-live="polite" aria-atomic="true"></span>
+        <button class="turn" id="forward" aria-label="Next slide" disabled>→</button>
+        <a id="original" target="_blank" rel="noopener nofollow" aria-label="Open original PDF in a new tab">Open PDF</a>
+        <button id="exit" aria-label="Exit presentation">Exit</button>
+      </div>
+    </div>
+  </dialog>
+  <script>
+  (() => {
+    const get = id => document.getElementById(id);
+    const viewer = get('viewer'), stage = get('screen'), page = get('page');
+    if (!viewer.showModal) return;
+
+    const slide = get('slide'), message = get('message'), controls = get('tools');
+    const back = get('back'), forward = get('forward'), original = get('original');
+    const source = document.querySelector('.actions .button').href;
+    const links = page.querySelectorAll('[data-on]');
+    let slides, loading, current = 1, hideTimer, touchX, touchY;
+
+    // Share the interactive site's existing PDF renders without running its scripts.
+    async function loadPages() {
+      const response = await fetch('/eagle/', { mode: 'same-origin' });
+      if (!response.ok) throw Error('Deck unavailable');
+      const deck = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const images = JSON.parse(deck.querySelector('#images').textContent);
+      const titles = deck.querySelectorAll('#pick option');
+      if (!images.length || images.length !== titles.length) throw Error('Incomplete deck');
+      return images.map((src, i) => {
+        if (!src.startsWith('data:image/webp;base64,')) throw Error('Invalid page');
+        return { src, title: titles[i].textContent.replace(/^\d+\s+/, '') };
+      });
+    }
+
+    function wake() {
+      stage.classList.remove('idle');
+      clearTimeout(hideTimer);
+      if (!page.hidden) hideTimer = setTimeout(() => {
+        if (!controls.matches(':hover, :focus-within')) stage.classList.add('idle');
+      }, 2400);
+    }
+
+    function unavailable() {
+      page.hidden = true;
+      back.disabled = forward.disabled = true;
+      message.textContent = 'Slides unavailable here. Choose Open PDF to view the original.';
+      message.hidden = false;
+      wake();
+    }
+
+    function show(n) {
+      if (!viewer.open || !slides) return;
+      current = Math.max(1, Math.min(n, slides.length));
+      const item = slides[current - 1];
+      const label = 'Slide ' + current + ' of ' + slides.length;
+      get('count').textContent = label;
+      slide.alt = label + '. ' + item.title;
+      slide.src = item.src;
+      original.href = source + '#page=' + current;
+      back.disabled = current === 1;
+      forward.disabled = current === slides.length;
+      for (const link of links) link.hidden = Number(link.dataset.on) !== current;
+      message.hidden = true;
+      page.hidden = false;
+      if (document.activeElement.closest('[hidden],:disabled')) stage.focus();
+      wake();
+    }
+
+    function openViewer(e) {
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      if (viewer.open) return;
+      viewer.showModal();
+      e.preventDefault();
+      // Request full screen during the original click. The dialog also fits the
+      // browser window if full screen is disabled, unsupported or declined.
+      if (stage.requestFullscreen && document.fullscreenEnabled) {
+        try { stage.requestFullscreen({navigationUI: 'hide'}).catch(() => {}); }
+        catch { /* Keep the fitted view. */ }
+      }
+      original.href = source;
+      page.hidden = true;
+      message.textContent = 'Loading slides…';
+      message.hidden = false;
+      get('count').textContent = '';
+      wake();
+      if (slides) return show(1);
+      loading ??= loadPages();
+      loading.then(data => { slides = data; show(1); })
+        .catch(() => { loading = null; unavailable(); });
+    }
+
+    function exit() {
+      if (document.fullscreenElement === stage) document.exitFullscreen().catch(() => viewer.close());
+      else viewer.close();
+    }
+
+    document.querySelectorAll('.actions .button, .cover').forEach(link => {
+      link.addEventListener('click', openViewer);
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.title = 'View PDF slides in full screen';
+    });
+    stage.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && viewer.open) viewer.close();
+    });
+    viewer.addEventListener('cancel', e => { e.preventDefault(); exit(); });
+    viewer.addEventListener('close', () => { clearTimeout(hideTimer); touchX = null; });
+    get('exit').onclick = exit;
+    slide.onerror = unavailable;
+    back.onclick = () => show(current - 1);
+    forward.onclick = () => show(current + 1);
+    for (const button of page.querySelectorAll('[data-go]')) {
+      button.onclick = () => show(Number(button.dataset.go));
+    }
+    stage.addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+      wake();
+      if (e.key === 'Escape') { e.preventDefault(); exit(); return; }
+      if (!slides) return;
+      const targets = {
+        ArrowRight: current + 1, ArrowDown: current + 1, PageDown: current + 1,
+        ArrowLeft: current - 1, ArrowUp: current - 1, PageUp: current - 1,
+        Home: 1, End: slides.length
+      };
+      if (e.key === ' ' && e.target === stage) targets[' '] = current + (e.shiftKey ? -1 : 1);
+      if (Object.hasOwn(targets, e.key)) { e.preventDefault(); show(targets[e.key]); }
+    });
+    stage.addEventListener('pointermove', wake);
+    stage.addEventListener('focusin', wake);
+    stage.addEventListener('pointerdown', e => {
+      wake();
+      if (e.pointerType === 'touch' && e.isPrimary && !controls.contains(e.target)) {
+        touchX = e.clientX;
+        touchY = e.clientY;
+      } else touchX = null;
+    });
+    stage.addEventListener('pointercancel', () => { touchX = null; });
+    stage.addEventListener('pointerup', e => {
+      if (touchX == null) return;
+      const dx = e.clientX - touchX, dy = e.clientY - touchY;
+      touchX = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
+    });
+  })();
+  </script>
 </body>
 </html>
