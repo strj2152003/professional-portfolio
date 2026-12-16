@@ -183,11 +183,6 @@
     <div id="screen" tabindex="-1" autofocus>
       <div id="page" hidden>
         <img id="slide" alt="" draggable="false">
-        <svg id="folio" aria-hidden="true" viewBox="0 0 960 558" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
-          <rect x="885" y="541" width="40" height="16" fill="#102c47"/>
-          <rect id="oldNumber" x="893" y="506" width="32" height="20"/>
-          <text id="pageNumber" x="914" y="536.7" text-anchor="end" font-family="Arial,sans-serif" font-size="14" font-weight="bold"></text>
-        </svg>
         <!-- PDF link rectangles use coordinates relative to the fitted page. -->
         <a data-on="1" style="left:79.4792%;top:82.6165%;width:17.9167%;height:8.7814%" hidden href="https://seanmiro.com/eagle/" aria-label="Explore the interactive version (opens in a new tab)" target="_blank" rel="noopener nofollow"></a>
         <a data-on="1" style="left:80.7292%;top:48.5663%;width:15.4167%;height:26.5233%" hidden href="https://seanmiro.com/eagle/" aria-label="Explore the interactive version (opens in a new tab)" target="_blank" rel="noopener nofollow"></a>
@@ -226,16 +221,16 @@
     const links = page.querySelectorAll('[data-on]');
     let slides, loading, current = 1, hideTimer, touchX, touchY;
 
-    // Share the interactive site's existing PDF renders without running its scripts.
+    // Both viewers use the same versioned renders of the master PDF.
     async function loadPages() {
-      const response = await fetch('/eagle/?v=3b020b33', { mode: 'same-origin' });
+      const response = await fetch('/eagle/?v=72246807-shared', { mode: 'same-origin' });
       if (!response.ok) throw Error('Deck unavailable');
       const deck = new DOMParser().parseFromString(await response.text(), 'text/html');
       const images = JSON.parse(deck.querySelector('#images').textContent);
       const titles = deck.querySelectorAll('#pick option');
       if (!images.length || images.length !== titles.length) throw Error('Incomplete deck');
       return images.map((src, i) => {
-        if (!src.startsWith('data:image/webp;base64,') && !/^\/eagle\/slide-(09|10|16)\.svg$/.test(src)) throw Error('Invalid page');
+        if (!/^\/Aeagle\/pages\/[0-9a-f]{8}\/slide-\d{2}\.webp$/.test(src)) throw Error('Invalid page');
         return { src, title: titles[i].textContent.replace(/^\d+\s+/, '') };
       });
     }
@@ -265,12 +260,6 @@
       get('count').textContent = label;
       slide.alt = label + '. ' + item.title;
       slide.src = item.src;
-      // The shared interactive images still carry the previous page numbers.
-      get('folio').style.display = current === 1 ? 'none' : 'block';
-      const backgrounds = {3:'#f4f7fa',8:'#f4f7fa',18:'#fff',19:'#f5f8fa',20:'#f5f8fa',21:'#102c47'};
-      get('oldNumber').setAttribute('fill', backgrounds[current] || 'none');
-      get('pageNumber').setAttribute('fill', current === 21 ? '#fff' : '#102c47');
-      get('pageNumber').textContent = current;
       original.href = source + '#page=' + current;
       // Keep keyboard navigation active when a link disappears or a control is disabled.
       const active = document.activeElement;
