@@ -231,7 +231,7 @@
       const titles = deck.querySelectorAll('#pick option');
       if (!images.length || images.length !== titles.length) throw Error('Incomplete deck');
       return images.map((src, i) => {
-        if (!/^\/Aeagle\/pages\/[0-9a-f]{8}\/slide-\d{2}\.webp$/.test(src)) throw Error('Invalid page');
+        if (!/^\/Aeagle\/pages\/[A-Za-z0-9_-]+\/slide-\d{2}\.webp$/.test(src)) throw Error('Invalid page');
         return { src, title: titles[i].textContent.replace(/^\d+\s+/, '') };
       });
     }
