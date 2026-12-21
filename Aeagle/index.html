@@ -210,10 +210,50 @@
       </div>
     </div>
   </dialog>
+<!-- AEFCU presentation engagement: fixed, anonymous event names only. -->
+<script>
+(() => {
+  const prefix = 'aefcu/pdf/';
+  const seen = new Set(), pending = [];
+  const flush = () => {
+    if (typeof window.goatcounter?.count !== 'function') return;
+    while (pending.length) {
+      const event = pending.shift();
+      try { window.goatcounter.count(event); } catch (_) { /* Analytics must never interrupt the deck. */ }
+    }
+  };
+  window.aefcuTrack = (key, title) => {
+    if (seen.has(key)) return;
+    seen.add(key);
+    pending.push({ path: prefix + key, title: 'AEFCU PDF viewer: ' + title, event: true });
+    flush();
+  };
+  const tracker = document.createElement('script');
+  tracker.async = true;
+  tracker.src = 'https://gc.zgo.at/count.js';
+  tracker.dataset.goatcounter = 'https://seanmiro.goatcounter.com/count';
+  tracker.addEventListener('load', flush, { once: true });
+  document.head.append(tracker);
+})();
+</script>
   <script>
   (() => {
     const get = id => document.getElementById(id);
     const viewer = get('viewer'), stage = get('screen'), page = get('page');
+    // Count only intentional link clicks, not file opens intercepted by the slide viewer.
+    document.addEventListener('click', e => {
+      const link = e.target.closest?.('a[href]');
+      if (!link || e.defaultPrevented || !e.isTrusted) return;
+      const url = new URL(link.href, location.href);
+      if (url.origin !== location.origin) return;
+      if (url.pathname.endsWith('/AEFCU_Handout_Letter.pdf')) {
+        window.aefcuTrack?.('handout-download-click', 'Handout download clicked');
+      } else if (url.pathname.endsWith('/member-solutions-center.pdf')) {
+        window.aefcuTrack?.('original-pdf-click', 'Original PDF link clicked');
+      } else if (url.pathname === '/eagle/' || url.pathname === '/eagle') {
+        window.aefcuTrack?.('open-interactive', 'Interactive deck link clicked');
+      }
+    });
     if (!viewer.showModal) return;
 
     const slide = get('slide'), message = get('message'), controls = get('tools');
@@ -271,6 +311,7 @@
       for (const link of links) link.hidden = Number(link.dataset.on) !== current;
       message.hidden = true;
       page.hidden = false;
+      window.aefcuTrack?.('slide-' + String(current).padStart(2, '0'), 'Slide ' + current + ' shown');
       wake();
     }
 
@@ -306,6 +347,7 @@
       expand();
       viewer.showModal();
       e.preventDefault();
+      window.aefcuTrack?.('open-viewer', 'Opened slide viewer');
       original.href = source;
       page.hidden = true;
       message.textContent = 'Loading slides…';
