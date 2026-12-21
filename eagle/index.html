@@ -355,6 +355,32 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#102c47;color:white;hei
 </footer></div>
 <div class="sr" role="status" aria-live="polite" id="status"></div>
 <script type="application/json" id="images">["/Aeagle/pages/fb06ca85/slide-01.webp", "/Aeagle/pages/fb06ca85/slide-02.webp", "/Aeagle/pages/fb06ca85/slide-03.webp", "/Aeagle/pages/ivr04/slide-04.webp", "/Aeagle/pages/fb06ca85/slide-05.webp", "/Aeagle/pages/titles67/slide-06.webp", "/Aeagle/pages/titles67/slide-07.webp", "/Aeagle/pages/fb06ca85/slide-08.webp", "/Aeagle/pages/fb06ca85/slide-09.webp", "/Aeagle/pages/fb06ca85/slide-10.webp", "/Aeagle/pages/qa11/slide-11.webp", "/Aeagle/pages/roadmap12/slide-12.webp", "/Aeagle/pages/fb06ca85/slide-13.webp", "/Aeagle/pages/fb06ca85/slide-14.webp", "/Aeagle/pages/calls15/slide-15.webp", "/Aeagle/pages/capacity16/slide-16.webp", "/Aeagle/pages/stories17/slide-17.webp"]</script>
+<!-- AEFCU presentation engagement: fixed, anonymous event names only. -->
+<script>
+(() => {
+  const prefix = 'aefcu/interactive/';
+  const seen = new Set(), pending = [];
+  const flush = () => {
+    if (typeof window.goatcounter?.count !== 'function') return;
+    while (pending.length) {
+      const event = pending.shift();
+      try { window.goatcounter.count(event); } catch (_) { /* Analytics must never interrupt the deck. */ }
+    }
+  };
+  window.aefcuTrack = (key, title) => {
+    if (seen.has(key)) return;
+    seen.add(key);
+    pending.push({ path: prefix + key, title: 'AEFCU interactive: ' + title, event: true });
+    flush();
+  };
+  const tracker = document.createElement('script');
+  tracker.async = true;
+  tracker.src = 'https://gc.zgo.at/count.js';
+  tracker.dataset.goatcounter = 'https://seanmiro.goatcounter.com/count';
+  tracker.addEventListener('load', flush, { once: true });
+  document.head.append(tracker);
+})();
+</script>
 <script>"use strict";
 const $=id=>document.getElementById(id);
 function mark(selector,key,value){document.querySelectorAll(selector).forEach(el=>el.setAttribute("aria-pressed",String(el.dataset[key]===value)));}
@@ -671,6 +697,7 @@ function moveTo(n,save=true){
  $('next').textContent=number===pages.length?'Restart ↺':'Next →';
  $('next').title=number===pages.length?'Return to the cover':'Next slide (right arrow)';
  $('status').textContent=(printed?'Handout, ':'')+$('count').textContent+'. '+name;
+ window.aefcuTrack?.((printed?'handout-slide-':'slide-')+String(number).padStart(2,'0'), (printed?'Handout slide ':'Slide ')+number+' shown');
  if(save){try{history.replaceState(null,'','#slide-'+number)}catch(e){}}
  if(document.activeElement?.closest('[hidden]'))$('h'+number).focus({preventScroll:true});
 
@@ -706,6 +733,36 @@ avgDetails.addEventListener("toggle",()=>{
 });
 $('zeroCalls').onclick=()=>{$('auto').value=0;redraw()};
 $('baseline').onclick=()=>{$('auto').value=40;redraw()};
+// Track demo engagement using fixed labels; do not record selections, text, or input values.
+const engagementBySlide = {
+  5: ['web-chat','Web chat demo used'],
+  6: ['natural-language-ivr','Natural language IVR demo used'],
+  7: ['agent-assist','Agent assist demo used'],
+  8: ['career-tiers','Career tier interaction used'],
+  12: ['roadmap','Roadmap interaction used'],
+  14: ['measures','Measures interaction used'],
+  15: ['capacity-calculator','Capacity calculator used']
+};
+document.addEventListener('click', e => {
+  if (!e.isTrusted) return;
+  const target = e.target.closest?.('button, a[href], summary');
+  if (!target) return;
+  if (target.matches('a.deck')) {
+    window.aefcuTrack?.('open-pdf-viewer','PDF viewer link clicked');
+    return;
+  }
+  if (target.id === 'paperToggle') {
+    if (!printed) window.aefcuTrack?.('open-handout','Handout mode opened');
+    return;
+  }
+  const section = target.closest('.page:not([hidden])');
+  if (!section || !target.matches('button[data-hours], #loanRestart, button.choice, button.option, button[data-assist], button[data-tier], button[data-year], #zeroCalls, #baseline, summary')) return;
+  const event = engagementBySlide[Number(section.id.slice(1))];
+  if (event) window.aefcuTrack?.(...event);
+}, true);
+$('auto').addEventListener('change', e => {
+  if (e.isTrusted) window.aefcuTrack?.('capacity-calculator','Capacity calculator used');
+});
 moveTo(fromLink(),false);
 
 </script>
