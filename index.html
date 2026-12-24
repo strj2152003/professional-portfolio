@@ -299,6 +299,11 @@ footer .foot-links{display:flex;justify-content:center;align-items:center;gap:1.
 .foot-links a{font-size:.95rem;color:#164f7d;font-weight:600;padding:.55rem .1rem}
 .foot-links a:hover{text-decoration:underline;text-underline-offset:4px}
 footer .presentation-pi{position:absolute;right:max(3px,env(safe-area-inset-right));bottom:0;display:grid;place-items:center;width:44px;height:44px;color:#61768a;font:normal 17px/1 Georgia,serif;border-radius:6px}
+@media screen{
+ [data-page=profile] footer{background:#e2f7fb}
+ [data-page=profile] footer .wide{border-top-color:transparent}
+ [data-page=profile] footer .presentation-pi{color:inherit}
+}
 footer .presentation-pi:hover,footer .presentation-pi:focus-visible{color:#164f7d;background:#e9f2fb}
 footer .presentation-pi:focus-visible{outline:2px solid #164f7d;outline-offset:-3px}
 body:has(dialog[open]){overflow:hidden}
