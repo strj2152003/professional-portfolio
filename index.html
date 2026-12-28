@@ -40,11 +40,11 @@
 body{margin:0;background:white;color:var(--ink);font:1.125rem/1.56 var(--ui);min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 header,main,footer{flex-shrink:0}
 [hidden]{display:none!important}
-button,input,select{font:inherit;color:inherit}
+button,input{font:inherit;color:inherit}
 button{padding:0;border:0;background:none;cursor:pointer}
 a{color:inherit;text-decoration:none}
 a,button{touch-action:manipulation}
-a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,.skip:focus{outline:3px solid #bc6d04;outline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,.skip:focus{outline:3px solid #bc6d04;outline-offset:4px}
 :where(h1,h2,h3,p,blockquote){margin:0}
 h1,h2,.standfirst,blockquote{font-family:var(--serif);font-weight:400;text-wrap:pretty}
 h1,h2{color:var(--navy);line-height:1.09;letter-spacing:-.032em}
@@ -66,7 +66,6 @@ h3{font-size:1.12rem;line-height:1.4}
 #navigation a{position:relative;padding-block:.65rem;line-height:1.35}
 #navigation a::after{position:absolute;content:'';inset:auto 0 .1rem;height:2px;background:var(--sea);transform-origin:left;transform:scaleX(0);transition:transform .15s}
 #navigation a[aria-current]::after,#navigation a:hover::after{transform:scaleX(1)}
-#menu{display:none}
 .connect,.button{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;border-radius:2rem;padding:.78rem 1.55rem;font-weight:650;font-size:1rem;line-height:1.35;transition:background .16s}
 .button{background:#114c7d;color:white}
 .button:hover{background:#0c365d}
@@ -133,7 +132,6 @@ dialog::backdrop{background:#03162cc2}
 .index a{border-bottom:1px solid var(--line);padding:.68rem .8rem;line-height:1.32;position:relative}
 .index a:hover{background:#f2f7fb}
 .index [aria-current]{background:#e7f2fb;color:#093a64;font-weight:650;box-shadow:inset 4px 0 #125c94}
-.select{display:none}
 .detail h2{margin:.8rem 0 1.35rem}
 .detail .actions{margin-top:1.45rem}
 .job{font-size:1rem;color:#516b80;line-height:1.4;margin-top:-.7rem}
@@ -182,14 +180,6 @@ summary{cursor:pointer;color:var(--accent);font-size:1rem;font-weight:600}
 }
 @media(max-width:1000px){
  .bar{min-height:4.75rem;gap:1.4rem}
- .connect{margin-left:auto}
- #menu{display:grid;place-items:center;width:2.6rem;height:2.6rem}
- #navigation{display:none}
- #navigation.open{position:absolute;display:grid;top:calc(100% - .25rem);right:0;width:min(21rem,100%);padding:.7rem 1.5rem 1rem;gap:0;background:#fff;color:var(--navy);box-shadow:0 1rem 3rem #071c3240;border-radius:.7rem;font-size:1rem}
- #navigation.open a{padding:.85rem .2rem}
- #navigation.open a+a{border-top:1px solid var(--line)}
- #navigation.open a::after{display:none}
- #navigation.open a[aria-current]{text-decoration:underline;text-underline-offset:.34rem;text-decoration-thickness:2px}
  .intro .title{line-height:1.55;max-width:29rem}
  .bio{grid-template-columns:27% 1fr;gap:2rem}
  .social{font-size:.94rem}
@@ -238,10 +228,6 @@ summary{cursor:pointer;color:var(--accent);font-size:1rem;font-weight:600}
  .stat span{font-size:1rem;max-width:none}
  .after{border-top:1px solid var(--line);display:grid;justify-items:start;padding:1.25rem 0 2rem;gap:.7rem}
  .library,.split{grid-template-columns:1fr;gap:1.6rem;padding:1.8rem 0 2.5rem}
- .index{display:none}
- .select{display:block;position:relative;margin-top:.55rem}
- .select select{border:1px solid #9ab5ca;border-radius:.45rem;background:#f0f6fb;display:block;width:100%;appearance:none;padding:.65rem 2.75rem .65rem .8rem;font-size:1rem;font-weight:600}
- .select:after{content:'';width:.5rem;height:.5rem;border-right:2px solid #15466a;border-bottom:2px solid #15466a;transform:rotate(45deg);position:absolute;right:1.3rem;top:36%;pointer-events:none}
  .detail h2{font-size:2.05rem;margin:.6rem 0 1.1rem}
  .detail .standfirst{font-size:1.35rem}
  .detail,.library-index{min-width:0}
@@ -277,7 +263,7 @@ summary{cursor:pointer;color:var(--accent);font-size:1rem;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .feature .standfirst{text-wrap:balance;min-height:0}.stat span{max-width:17rem}.after p{font-size:1.25rem}
-#menu .icon,.close .icon{pointer-events:none}
+.close .icon{pointer-events:none}
 #navigation a:focus-visible,.mast :focus-visible{outline-color:#fff}
 .banner{color:#fff}
 .detail h2,.tool>div>h2{font-size:clamp(2rem,3.2vw,3rem)}
@@ -289,7 +275,7 @@ input:invalid{border-color:#a43416}
 .after .textlink{flex:none}
 .detail,[data-view],.contact{overflow-wrap:break-word}
 .index a{min-height:44px}
-#menu,.close{min-width:44px;min-height:44px}
+.close{min-width:44px;min-height:44px}
 .index a[aria-current]:hover{background:#e7f2fb}
 [aria-current]:focus-visible{outline-offset:1px}
 .mast .textlink:hover,.mast .textlink:focus-visible{color:white;border-color:#a0e7ef}
@@ -312,7 +298,6 @@ dialog{overscroll-behavior:contain}
 #principles .actions .button{margin:0}
 #principles .actions a{font-size:1rem}
 @media(max-width:1000px){
-  #navigation.open a:focus-visible{outline-color:#095790}
   .headshot{max-width:18rem}
   .feature .title{max-width:25rem;text-wrap:balance}
   .stat{padding-inline:1.4rem}
@@ -331,8 +316,6 @@ dialog{overscroll-behavior:contain}
  .intro .actions{align-items:flex-start;flex-direction:column}
  .intro .inline{overflow-wrap:anywhere}
  .motto{display:none}
- .index{display:none}
- .select select{min-height:46px;text-overflow:ellipsis}
  .after p{font-size:1.18rem}
 }
 @media(max-width:540px){
@@ -364,8 +347,99 @@ dialog{overscroll-behavior:contain}
  .feature .standfirst{font-size:1.12rem}
  .stat strong{font-size:1.8rem}
 }
+
+/* Keep every destination visible. On small screens the links get their own row. */
+.search-link{display:inline-flex;align-items:center;gap:.38rem;min-height:44px;font-size:1rem;font-weight:500}
+.search-link .icon{width:1.1rem;height:1.1rem;stroke-width:2}
+.search-link:hover,.search-link[aria-current]{text-decoration:underline;text-underline-offset:.38rem}
+.brand,.connect{flex:none}
+.connect{min-height:44px}
+#navigation,.bar{flex-wrap:wrap}
+#navigation a{min-height:44px;display:flex;align-items:center}
+@media(max-width:1160px){
+  .bar{padding-block:.65rem .4rem;gap:.4rem 1.5rem}
+  .search-link{margin-left:auto}
+  #navigation{order:1;flex-basis:100%;margin:0;justify-content:center;gap:0 clamp(1rem,5vw,3rem);border-top:1px solid #a4c7df50}
+  #navigation a::after{bottom:.15rem}
+}
+@media(max-width:640px){
+  .bar{gap:.35rem 1rem}
+  .brand{gap:.55rem;min-height:44px}
+  .brand>span:last-child{display:none}
+  .letters{padding-right:0;border:0}
+  .brand::after{content:'Home';font:500 .9rem var(--ui)}
+  #navigation{justify-content:space-between;column-gap:.65rem;font-size:.93rem}
+  #navigation [data-go=profile]{display:none}
+}
+@media(max-width:420px){
+  .bar{column-gap:.9rem}
+  #navigation{font-size:.875rem;column-gap:.4rem}
+  .search-link{font-size:.94rem}
+}
+@media(max-width:374px){
+  #navigation{display:grid;grid-template-columns:1fr 1.2fr;gap:0 .25rem}
+  #navigation a{justify-self:center}
+  .bar{column-gap:.5rem}
+  .brand{gap:.35rem}
+  .letters{font-size:2.2rem}
+  .connect{padding-inline:.72rem}
+}
+
+/* Continuous reading with an optional table of contents on larger screens. */
+.library-index{align-self:start}
+@media screen and (min-width:761px) and (min-height:760px){
+  .library-index{position:sticky;top:1.5rem}
+}
+.detail{scroll-margin-top:1rem}
+.detail+.detail{border-top:1px solid #bed3e3;margin-top:clamp(2rem,5vw,3.75rem);padding-top:clamp(2rem,5vw,3.75rem)}
+.detail .textlink,.reading-end .textlink,.quote summary{min-height:44px}
+.quote summary{align-content:center}
+.quote details{padding-block:.35rem}
+.reading-end{margin-top:2rem;display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1.5rem;justify-content:space-between}
+.reading-end .credit{margin:0;max-width:31rem}
+@media(max-width:760px){
+  .library-index{display:none}
+  .detail+.detail{margin-top:2rem;padding-top:2rem}
+  .detail .actions{gap:.45rem;margin-top:1.1rem}
+  .detail h2{font-size:clamp(1.75rem,7.8vw,2.1rem)}
+  .detail .title{font-size:.8rem;letter-spacing:.075em}
+  .detail .standfirst{font-size:1.27rem;line-height:1.35}
+  .detail .textlink{max-width:100%}
+}
+
+/* Section links at the end of every page. */
+.pager{width:var(--column);margin:0 auto;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:.75rem}
+.pager a{display:grid;align-content:center;gap:.2rem;max-width:60%;padding:1.1rem 0 1.3rem;color:#104d78;font-size:1.1rem;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.pager a[rel=next]{text-align:right;margin-left:auto}
+.pager strong{font-weight:600}
+.pager span{color:#465f76;display:flex;align-items:center;gap:.45rem;font-size:.9rem;font-weight:500}
+.pager a[rel=next] span{justify-content:end}
+.pager .icon{width:1.05rem;height:1.05rem}
+.pager a[rel=prev] .icon{transform:rotate(180deg)}
+.pager a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:.25rem}
+@media(max-width:540px){
+  .pager a{font-size:.97rem;padding-block:1rem}
+}
+
+/* Search the public portfolio in place. */
+.find{width:min(var(--column),46rem);margin:0 auto;padding:clamp(1.6rem,5vw,3rem) 0}
+.find form{display:flex;align-items:center;gap:.65rem;border:1px solid #68869f;border-radius:.6rem;padding:0 1rem;color:var(--accent)}
+.find form:focus-within{outline:3px solid #0b609e;outline-offset:2px}
+.find input{border:none;background:transparent;outline:none;min-width:0;flex:1;padding:.9rem 0;color:var(--navy);font-size:1.0625rem}
+.find input::placeholder{color:#516b80;opacity:1}
+.find [role=status]{margin:1.6rem 0 .65rem;color:#435f77;font-size:1rem}
+.search-results{list-style:none;margin:0;padding:0}
+.search-results li{border-top:1px solid var(--line)}
+.search-results a{padding:1rem 2rem 1rem 0;display:grid;gap:.25rem;position:relative}
+.search-results a::after{content:'→';position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--accent);font-size:1.35rem}
+.search-results strong{font-size:1.12rem;font-weight:600;line-height:1.35;color:#0c5489}
+.search-results a:hover strong{text-decoration:underline;text-underline-offset:.25rem}
+.search-results small{color:#425d74;font-size:.92rem;line-height:1.45}
+.search-results p{font-size:1rem;line-height:1.45;color:#314c63}
+
 @media print{
- .bar,.waves,.actions,.foot-links,.presentation-pi,#menu,.library-index,.after,.modal,.skip{display:none!important}
+  .bar,.waves,.actions,.foot-links,.presentation-pi,.library-index,.after,.modal,.skip,.pager,.reading-end,.find{display:none!important}
+  .detail{break-inside:avoid}
  body,.mast,.mast *{background:white!important;color:#102e4c!important}
  .library,.split,.bio{display:block}
  .headshot{max-width:10rem}
@@ -382,7 +456,8 @@ dialog{overscroll-behavior:contain}
 <symbol id="i-link" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.5 1.8h-17q-1.7 0-1.7 1.7v17q0 1.7 1.7 1.7h17q1.7 0 1.7-1.7v-17q0-1.7-1.7-1.7ZM8 19.1H5v-9.6h3Zm-1.5-11A1.76 1.76 0 1 1 6.5 4.58a1.76 1.76 0 1 1 0 3.52Zm12.6 11h-3v-4.66c0-1.13-.02-2.55-1.56-2.55-1.56 0-1.8 1.22-1.8 2.47v4.74H9.76v-9.6h2.86v1.32h.04c.38-.73 1.36-1.55 2.81-1.55 3.02 0 3.63 1.98 3.63 4.58Z"/></symbol>
 <symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 2h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM14 2v6h5M9 12h6M9 16h6"/></symbol>
 <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h.5m4.25 0h.5m4.25 0h.5M7 17.5h.5m4.25 0h.5"/></symbol>
-<symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs>
 </svg>
@@ -396,13 +471,13 @@ dialog{overscroll-behavior:contain}
 <a class="brand" data-go="profile" href="#profile" aria-label="Sean Miro, home"><span aria-hidden="true" class="letters">S<i>M</i></span><span>Service Leadership<br><em>in Practice</em></span></a>
 <nav id="navigation" aria-label="Portfolio">
 <a data-go="profile" aria-current="page" href="#profile">Profile</a>
-<a data-go="impact" href="#impact">Impact</a>
 <a data-go="experience" href="#experience">Experience</a>
+<a data-go="impact" href="#impact">Impact</a>
 <a data-go="toolkit" href="#toolkit">Toolkit</a>
 <a data-go="recommendations" href="#recommendations">Recommendations</a>
 </nav>
+<a class="search-link" href="#search" data-go="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Search</a>
 <a class="connect" href="#connect" data-go="connect">Let’s connect</a>
-<button aria-controls="navigation" aria-expanded="false" id="menu" aria-label="Open menu"><svg class="icon"><use href="#i-menu"/></svg></button>
 </div>
 
 <h1 class="banner" id="banner" tabindex="-1" hidden></h1>
@@ -412,7 +487,7 @@ dialog{overscroll-behavior:contain}
      <h1 id="name" tabindex="-1">Sean Miro</h1>
      <p class="title">Business Operations &amp; Transformation Executive</p>
      <p class="standfirst">I develop leaders and simplify complex operations so teams can deliver on the promises they make to clients.</p>
-     <div class="actions"><a class="button light" href="#impact/leadership">Explore my impact</a><a class="textlink" href="Sean_Miro_Resume.pdf?v=1.6" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>View résumé (PDF)</a></div>
+     <div class="actions"><a class="button light" href="#impact">Explore my impact</a><a class="textlink" href="Sean_Miro_Resume.pdf?v=1.6" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>View résumé (PDF)</a></div>
    </div>
    <div class="headshot"><div class="portrait"><img src="headshot.jpg" width="520" height="503" fetchpriority="high" alt="Sean Miro"></div></div>
  </section>
@@ -431,7 +506,7 @@ dialog{overscroll-behavior:contain}
 
 <section data-view="impact" class="library" aria-label="Case studies" hidden>
   <div class="library-index">
-    <label for="impact-pick" class="title">Case studies</label>
+    <p class="title">Case studies</p>
     <nav class="index" aria-label="Case studies">
       <a href="#impact/turnaround" data-item="turnaround">Service turnaround</a>
       <a href="#impact/leadership" data-item="leadership">Leading 300 people</a>
@@ -443,17 +518,6 @@ dialog{overscroll-behavior:contain}
       <a href="#impact/model" data-item="model">Tiered service</a>
       <a href="#impact/growth" data-item="growth">Winning partnerships</a>
     </nav>
-    <div class="select"><select id="impact-pick" data-select="impact">
-       <option value="turnaround">Service turnaround</option>
-       <option value="leadership">Leading 300 people</option>
-       <option value="health">Health account savings</option>
-       <option value="retirement">Service center savings</option>
-       <option value="satisfaction">Client satisfaction</option>
-       <option value="productivity">Team productivity</option>
-       <option value="escalations">Client escalations</option>
-       <option value="model">Tiered service</option>
-       <option value="growth">Winning partnerships</option>
-    </select></div>
   </div>
   <div class="reading">
     <article class="detail case" data-detail="turnaround">
@@ -463,67 +527,68 @@ dialog{overscroll-behavior:contain}
       <h3>The result</h3><p>We brought turnaround down to 24–48 hours.</p>
       <div class="actions"><a class="textlink" href="#recommendations/cheryl">Read Cheryl Taylor’s perspective</a><a class="textlink" href="#experience/avp">View experience</a></div>
     </article>
-    <article class="detail case" data-detail="leadership" hidden>
+    <article class="detail case" data-detail="leadership">
       <p class="title">Retirement Readiness Service Center</p><h2 tabindex="-1">One service standard across a global team</h2>
       <h3>The challenge</h3><p>Our U.S. and offshore teams handled retirement questions by phone, email and chat. Clients needed consistent answers across all three channels.</p>
       <h3>What I did</h3><p>I coached 10 leaders and set clear expectations for service quality across their teams.</p>
       <h3>The result</h3><p>Our 300-person organization supported 47,000 client companies and their advisors.</p>
       <div class="actions"><a class="textlink" href="#recommendations/dave">Read Dave Harman’s perspective</a><a class="textlink" href="#experience/rps">View experience</a></div>
     </article>
-    <article class="detail case" data-detail="health" hidden>
+    <article class="detail case" data-detail="health">
       <p class="title">Health Account Solutions</p><h2 tabindex="-1">Lower operating costs for health accounts</h2>
       <h3>The challenge</h3><p>As AVP, I needed to reduce costs while protecting the client experience and managing operational risk.</p>
       <h3>What I did</h3><p>I worked with colleagues across departments to simplify how we handled health and employee benefit accounts.</p>
       <h3>The result</h3><p>We saved approximately $1.5 million a year in health account operations.</p>
       <div class="actions"><a class="textlink" href="#recommendations/cheryl">Read Cheryl Taylor’s perspective</a><a class="textlink" href="#experience/avp">View experience</a></div>
     </article>
-    <article class="detail case" data-detail="retirement" hidden>
+    <article class="detail case" data-detail="retirement">
       <p class="title">Retirement Readiness Service Center</p><h2 tabindex="-1">Lower costs across phone, email and chat</h2>
       <h3>The challenge</h3><p>Our retirement service center needed to work more efficiently while maintaining service quality.</p>
       <h3>What I did</h3><p>I used service data to guide coaching and redesign how teams handled requests across all three channels.</p>
       <h3>The result</h3><p>The retirement service center achieved approximately $1 million in annualized savings.</p>
       <div class="actions"><a class="textlink" href="#recommendations/juan">Read Juan Valentín’s perspective</a><a class="textlink" href="#experience/rps">View experience</a></div>
     </article>
-    <article class="detail case" data-detail="satisfaction" hidden>
+    <article class="detail case" data-detail="satisfaction">
       <p class="title">Retirement Readiness Service Center</p><h2 tabindex="-1">Consistent service across teams</h2>
       <h3>The challenge</h3><p>Clients needed the same quality of service whether they reached an in-house team or an outsourced partner.</p>
       <h3>What I did</h3><p>I worked with leaders to share knowledge, align procedures and address gaps in service.</p>
       <h3>The result</h3><p>We maintained client satisfaction at or above 95%.</p>
       <div class="actions"><a class="textlink" href="#recommendations/tim">Read Tim Calcaterra’s perspective</a><a class="textlink" href="#experience/rps">View experience</a></div>
     </article>
-    <article class="detail case" data-detail="productivity" hidden>
+    <article class="detail case" data-detail="productivity">
       <p class="title">Health Account Solutions</p><h2 tabindex="-1">Fewer errors and faster answers</h2>
       <h3>The challenge</h3><p>Errors early in the process slowed us down when clients needed help.</p>
       <h3>What I did</h3><p>I introduced data checks and automated parts of the workflow to catch problems earlier.</p>
       <h3>The result</h3><p>Our productivity rose 40% as we reduced errors and resolved client issues faster.</p>
       <div class="actions"><a class="textlink" href="#recommendations/juan">Read Juan Valentín’s perspective</a><a class="textlink" href="#experience/has">View experience</a></div>
     </article>
-    <article class="detail case" data-detail="escalations" hidden>
+    <article class="detail case" data-detail="escalations">
       <p class="title">Health Account Solutions</p><h2 tabindex="-1">Fewer clients needed to escalate</h2>
       <h3>The challenge</h3><p>We kept seeing the same service issues in client complaints.</p>
       <h3>What I did</h3><p>I compared client feedback with performance data to identify and fix the recurring problems.</p>
       <h3>The result</h3><p>We reduced client escalations by 30%.</p>
       <div class="actions"><a class="textlink" href="#recommendations/tim">Read Tim Calcaterra’s perspective</a><a class="textlink" href="#experience/avp">View experience</a></div>
     </article>
-    <article class="detail case" data-detail="model" hidden>
+    <article class="detail case" data-detail="model">
       <p class="title">Health Account Solutions</p><h2 tabindex="-1">Service matched to each client’s needs</h2>
       <h3>The challenge</h3><p>Some clients needed more hands-on support because their plans were more complex.</p>
       <h3>What I did</h3><p>I compared client needs and workloads, grouped accounts by complexity and assigned specialists where clients needed the most support.</p>
       <h3>The result</h3><p>The Plan Management team used this model to support approximately 2,500 clients.</p>
       <div class="actions"><a class="textlink" href="#recommendations/cheryl">Read Cheryl Taylor’s perspective</a><a class="textlink" href="#experience/has">View experience</a></div>
     </article>
-    <article class="detail case" data-detail="growth" hidden>
+    <article class="detail case" data-detail="growth">
       <p class="title">Enterprise partnerships</p><h2 tabindex="-1">Helping win new partnerships</h2>
       <h3>The challenge</h3><p>Prospective clients wanted to understand how our service teams could meet their business needs.</p>
       <h3>What I did</h3><p>I partnered with senior executives, presented our service approach in finalist meetings and supported negotiations.</p>
       <h3>The result</h3><p>I helped secure partnerships with firms that together managed more than $40 billion in assets. The $40 billion refers exclusively to assets those firms managed for their clients.</p>
       <div class="actions"><a class="textlink" href="#recommendations/juan">Read Juan Valentín’s perspective</a><a class="textlink" href="#experience/avp">View experience</a></div>
     </article>
+    <div class="reading-end"><a href="#impact" class="textlink">Back to top ↑</a></div>
   </div>
 </section>
 <section data-view="experience" class="library" aria-label="Career history" hidden>
   <div class="library-index">
-    <label for="experience-pick" class="title">Career history</label>
+    <p class="title">Career history</p>
     <nav class="index" aria-label="Career history">
       <a href="#experience/avp" data-item="avp">AVP, Health Accounts</a>
       <a href="#experience/has" data-item="has">Director, Health Accounts</a>
@@ -534,63 +599,49 @@ dialog{overscroll-behavior:contain}
       <a href="#experience/skandia" data-item="skandia">American Skandia</a>
       <a href="#experience/webster" data-item="webster">Webster Bank</a>
     </nav>
-    <div class="select"><select id="experience-pick" data-select="experience">
-       <option value="avp">AVP, Health Accounts</option>
-       <option value="has">Director, Health Accounts</option>
-       <option value="rps">Director, Retirement</option>
-       <option value="hartford">The Hartford</option>
-       <option value="metlife">MetLife</option>
-       <option value="travelers">Travelers Life &amp; Annuity</option>
-       <option value="skandia">American Skandia</option>
-       <option value="webster">Webster Bank</option>
-    </select></div>
   </div>
   <div class="reading">
     <article class="detail role" data-detail="avp">
       <p class="title">Voya Financial</p><h2 tabindex="-1">AVP, Health Account Solutions</h2>
       <p class="standfirst">I led plan management and client relationships for health and employee benefit products. I managed eight direct reports and a team of 30 that included offshore colleagues.</p><p>I reorganized staffing and workloads to shorten turnaround and used client feedback to address recurring complaints.</p>
-      <div class="actions"><a class="textlink" href="#impact/turnaround">View case study</a><a class="textlink" href="Sean_Miro_Resume.pdf?v=1.6" download="Sean_Miro_Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Download résumé (PDF)</a></div>
+      <div class="actions"><a class="textlink" href="#impact/turnaround">View case study</a></div>
     </article>
-    <article class="detail role" data-detail="has" hidden>
+    <article class="detail role" data-detail="has">
       <p class="title">Voya Financial</p><h2 tabindex="-1">Director, Health Account Solutions</h2>
       <p class="standfirst">I designed a tiered approach to plan management for approximately 2,500 clients, matching support to the complexity of each client’s needs.</p><p>I introduced data checks and automated steps that helped the team resolve issues faster and improve productivity by 40%.</p>
-      <div class="actions"><a class="textlink" href="#impact/model">View case study</a><a class="textlink" href="Sean_Miro_Resume.pdf?v=1.6" download="Sean_Miro_Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Download résumé (PDF)</a></div>
+      <div class="actions"><a class="textlink" href="#impact/model">View case study</a></div>
     </article>
-    <article class="detail role" data-detail="rps" hidden>
+    <article class="detail role" data-detail="rps">
       <p class="title">Voya Financial</p><h2 tabindex="-1">Director, Retirement Readiness Service Center</h2>
       <p class="standfirst">I led a 300-person domestic and offshore service organization through 10 leaders. We supported 47,000 client companies and their advisors.</p><p>I coached leaders and improved how we handled phone, email and chat requests while maintaining client satisfaction of at least 95%.</p>
-      <div class="actions"><a class="textlink" href="#impact/leadership">View case study</a><a class="textlink" href="Sean_Miro_Resume.pdf?v=1.6" download="Sean_Miro_Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Download résumé (PDF)</a></div>
+      <div class="actions"><a class="textlink" href="#impact/leadership">View case study</a></div>
     </article>
-    <article class="detail role" data-detail="hartford" hidden>
+    <article class="detail role" data-detail="hartford">
       <p class="title">The Hartford</p><h2 tabindex="-1">Operations Manager</h2>
       <p class="standfirst">I oversaw back-office annuity operations, including quality assurance, commission processing and check issuance.</p><p>I led the team that investigated and resolved escalated client concerns.</p>
-      <div class="actions"><a class="textlink" href="Sean_Miro_Resume.pdf?v=1.6" download="Sean_Miro_Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Download résumé (PDF)</a></div>
     </article>
-    <article class="detail role" data-detail="metlife" hidden>
+    <article class="detail role" data-detail="metlife">
       <p class="title">MetLife</p><h2 tabindex="-1">Annuity Call Center Manager</h2>
       <p class="standfirst">I coached a team that helped clients, brokers and third-party administrators with group annuity service and transitions.</p>
-      <div class="actions"><a class="textlink" href="Sean_Miro_Resume.pdf?v=1.6" download="Sean_Miro_Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Download résumé (PDF)</a></div>
     </article>
-    <article class="detail role" data-detail="travelers" hidden>
+    <article class="detail role" data-detail="travelers">
       <p class="title">Travelers Life &amp; Annuity</p><h2 tabindex="-1">Team Leader</h2>
       <p class="standfirst">I supervised representatives who helped clients and brokers with retirement annuity accounts before the business became part of MetLife.</p>
-      <div class="actions"><a class="textlink" href="Sean_Miro_Resume.pdf?v=1.6" download="Sean_Miro_Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Download résumé (PDF)</a></div>
     </article>
-    <article class="detail role" data-detail="skandia" hidden>
+    <article class="detail role" data-detail="skandia">
       <p class="title">American Skandia</p><h2 tabindex="-1">Annuity Solutions Specialist</h2>
       <p class="standfirst">I supported clients and their financial representatives with ongoing questions about non-qualified annuity contracts.</p>
-      <div class="actions"><a class="textlink" href="Sean_Miro_Resume.pdf?v=1.6" download="Sean_Miro_Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Download résumé (PDF)</a></div>
     </article>
-    <article class="detail role" data-detail="webster" hidden>
+    <article class="detail role" data-detail="webster">
       <p class="title">Webster Bank</p><h2 tabindex="-1">Personal Banker</h2>
       <p class="standfirst">I helped clients open accounts, handle everyday banking and choose financial solutions that fit their needs.</p><p>I also supported teller operations and branch compliance.</p>
-      <div class="actions"><a class="textlink" href="Sean_Miro_Resume.pdf?v=1.6" download="Sean_Miro_Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Download résumé (PDF)</a></div>
     </article>
+    <div class="reading-end"><a class="textlink" href="Sean_Miro_Resume.pdf?v=1.6" download="Sean_Miro_Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Download résumé (PDF)</a><a href="#experience" class="textlink">Back to top ↑</a></div>
   </div>
 </section>
 <section data-view="recommendations" class="library" aria-label="Colleagues" hidden>
   <div class="library-index">
-    <label for="recommendations-pick" class="title">Colleagues</label>
+    <p class="title">Colleagues</p>
     <nav class="index" aria-label="Colleagues">
       <a href="#recommendations/dave" data-item="dave">Dave Harman</a>
       <a href="#recommendations/cheryl" data-item="cheryl">Cheryl Taylor</a>
@@ -603,18 +654,6 @@ dialog{overscroll-behavior:contain}
       <a href="#recommendations/nixon" data-item="nixon">Benjamin Nixon, CRPC®</a>
       <a href="#recommendations/schwartz" data-item="schwartz">Harris Schwartz</a>
     </nav>
-    <div class="select"><select id="recommendations-pick" data-select="recommendations">
-       <option value="dave">Dave Harman</option>
-       <option value="cheryl">Cheryl Taylor</option>
-       <option value="juan">Juan Valentín</option>
-       <option value="campbell">Daren Campbell</option>
-       <option value="carreras">Anthony Carreras, ARPS, QKS™</option>
-       <option value="tim">Tim Calcaterra</option>
-       <option value="ramoz">Jessica Ramoz</option>
-       <option value="carle">Jessica Carle</option>
-       <option value="nixon">Benjamin Nixon, CRPC®</option>
-       <option value="schwartz">Harris Schwartz</option>
-    </select></div>
   </div>
   <div class="reading">
     <article class="detail quote" data-detail="dave">
@@ -623,80 +662,71 @@ dialog{overscroll-behavior:contain}
       <blockquote>“He is well known for building strong, highly engaged teams and creating an environment where people feel supported, valued, and empowered to do their best work.”</blockquote>
       <details><summary>Full recommendation</summary><div class="full"><p>As someone who has had the privilege of leading Sean, I can confidently say he is a remarkable individual with an impressive depth of skills and qualities.</p><p>Sean is an exceptional people and operations leader. He is well known for building strong, highly engaged teams and creating an environment where people feel supported, valued, and empowered to do their best work. He combines professionalism with genuine warmth and empathy, qualities that earn trust from employees, internal partners, and customers alike.</p><p>He is also an analytical problem solver with a strong continuous improvement mindset. He brings deep subject matter expertise, strong operational discipline, and an ability to build productive relationships across functions. He is equally comfortable working through complex business challenges, improving processes, and partnering with customers to deliver better outcomes.</p><p>Sean is a leader who makes meaningful impact on the organizations he serves. He's a true asset to any company looking for a thoughtful, collaborative leader who can build strong teams and deliver results.</p></div></details>
       <a class="textlink" href="https://www.linkedin.com/in/dave-harman-mn/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>View LinkedIn profile</a>
-      <p class="credit">From my LinkedIn recommendations, lightly edited for spelling, grammar and punctuation.</p>
     </article>
-    <article class="detail quote" data-detail="cheryl" hidden>
+    <article class="detail quote" data-detail="cheryl">
       <p class="title">Senior colleague</p>
       <h2 tabindex="-1">Cheryl Taylor</h2><p class="job">VP, Client Engagement - National Accounts at Voya Financial</p>
       <blockquote>“Sean is an exceptional leader who combines strategic thinking with a disciplined focus on execution and results.”</blockquote>
       <details><summary>Full recommendation</summary><div class="full"><p>I have had the pleasure of partnering with Sean Miro during a period of significant transformation and growth. Sean is an exceptional leader who combines strategic thinking with a disciplined focus on execution and results.</p><p>What sets Sean apart is his unique ability to build strong partnerships, create operational excellence, while leading teams through change with confidence and clarity. His leadership in developing and implementing new service models has helped reshape how teams support clients while driving greater efficiency, accountability, and collaboration across an organization.</p><p>Beyond his professional accomplishments, Sean is a leader who genuinely invests in people. He empowers those around him, creates strong team cultures, and approaches every challenge with integrity and accountability. I would highly recommend Sean to any organization seeking a transformational leader who can drive both operational excellence and meaningful business results.</p></div></details>
       <a class="textlink" href="https://www.linkedin.com/in/cheryl-taylor-b81bbb4/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>View LinkedIn profile</a>
-      <p class="credit">From my LinkedIn recommendations, lightly edited for spelling, grammar and punctuation.</p>
     </article>
-    <article class="detail quote" data-detail="juan" hidden>
+    <article class="detail quote" data-detail="juan">
       <p class="title">Same-team colleague</p>
-      <h2 tabindex="-1">Juan Valentín</h2><p class="job">AVP, Contact Center Operations Executive | Customer Experience &amp;amp; Workforce Optimization Leader | Retirement Services | Digital Transformation | Process Improvement</p>
+      <h2 tabindex="-1">Juan Valentín</h2><p class="job">AVP, Contact Center Operations Executive | Customer Experience &amp; Workforce Optimization Leader | Retirement Services | Digital Transformation | Process Improvement</p>
       <blockquote>“Sean possesses a rare combination of operational excellence and strategic vision.”</blockquote>
       <details><summary>Full recommendation</summary><div class="full"><p>I have had the privilege of working with Sean Miro for more than 12 years across a variety of leadership roles, strategic initiatives, and large-scale business transformations. Throughout that time, Sean has consistently demonstrated exceptional leadership, deep industry expertise, and an unwavering commitment to delivering results.</p><p>Sean possesses a rare combination of operational excellence and strategic vision. I have partnered with him on major organizational initiatives, including large-scale offshore transitions, performance improvement programs, coaching and development strategies, and enterprise-wide objective setting across organizations of hundreds of employees. In every situation, Sean brought thoughtful leadership, strong collaboration, and a solutions-oriented mindset.</p><p>What sets Sean apart is the breadth of his knowledge and his ability to connect business strategy with customer and employee outcomes. His expertise spans retirement services, annuities, health accounts, benefits, and customer service operations. He is equally effective leading large organizations, presenting to prospective clients, developing talent, or driving operational improvements. Sean is an engaging communicator, a trusted business partner, and someone who quickly earns the respect of those around him.</p><p>Beyond his impressive experience and technical knowledge, Sean is highly coachable, continuously seeks opportunities to learn and grow, and consistently embraces new challenges. Whether leading teams of hundreds of employees, supporting client acquisition efforts, or driving transformational change, Sean delivers with professionalism, integrity, and impact.</p><p>I would highly recommend Sean to any organization seeking a proven leader who combines business acumen, operational expertise, and a genuine passion for people development and customer success. He is an outstanding professional and someone I have been fortunate to work alongside throughout my career.</p></div></details>
       <a class="textlink" href="https://www.linkedin.com/in/juan-valent%C3%ADn-9876b7181/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>View LinkedIn profile</a>
-      <p class="credit">From my LinkedIn recommendations, lightly edited for spelling, grammar and punctuation.</p>
     </article>
-    <article class="detail quote" data-detail="campbell" hidden>
+    <article class="detail quote" data-detail="campbell">
       <p class="title">Same-team colleague</p>
       <h2 tabindex="-1">Daren Campbell</h2><p class="job">Benefit Program Analyst | Employee Benefits</p>
       <blockquote>“Throughout our time together, Sean consistently demonstrated exceptional leadership, strategic thinking, and a genuine commitment to both team and individual growth.”</blockquote>
       <details><summary>Full recommendation</summary><div class="full"><p>I am pleased to provide this recommendation for Sean Miro, with whom I had the privilege to work at Voya Financial.</p><p>Throughout our time together, Sean consistently demonstrated exceptional leadership, strategic thinking, and a genuine commitment to both team and individual growth. His ability to balance high-level organizational goals with the needs of his team was instrumental in fostering a collaborative and positive environment.</p><p>Sean led by example, showing integrity and adaptability even in the face of challenges. Sean was a mentor to many on his team as well as other leadership staff, offering valuable insights into effective problem-solving, project management and development.</p><p>In addition, he possesses a keen analytical mind and a results-driven approach. With a goal of delivering on objectives, Sean often exceeded expectations.</p><p>I wholeheartedly recommend Sean for any leadership role or professional opportunity. The combination of their vision, empathy and operational consistency makes him an asset to any organization.</p><p>Sincerely<br>Daren Campbell</p></div></details>
       <a class="textlink" href="https://www.linkedin.com/in/daren-campbell-9224532a/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>View LinkedIn profile</a>
-      <p class="credit">From my LinkedIn recommendations, lightly edited for spelling, grammar and punctuation.</p>
     </article>
-    <article class="detail quote" data-detail="carreras" hidden>
+    <article class="detail quote" data-detail="carreras">
       <p class="title">Cross-team colleague</p>
-      <h2 tabindex="-1">Anthony Carreras, ARPS, QKS™</h2><p class="job">Retirement Services &amp;amp; Client Relationship Management Professional | ARPS | QKS™ | Plan Sponsor Relations | Retirement Plan Operations | Client Advocacy</p>
+      <h2 tabindex="-1">Anthony Carreras, ARPS, QKS™</h2><p class="job">Retirement Services &amp; Client Relationship Management Professional | ARPS | QKS™ | Plan Sponsor Relations | Retirement Plan Operations | Client Advocacy</p>
       <blockquote>“Sean has always shown great leadership and care for those on his teams. He is an effective leader who brings operational excellence to the organizations he works with. I highly recommend Sean to improve your business.”</blockquote>
       
       <a class="textlink" href="https://www.linkedin.com/in/tonycarreras/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>View LinkedIn profile</a>
-      <p class="credit">From my LinkedIn recommendations, lightly edited for spelling, grammar and punctuation.</p>
     </article>
-    <article class="detail quote" data-detail="tim" hidden>
+    <article class="detail quote" data-detail="tim">
       <p class="title">Cross-team colleague</p>
       <h2 tabindex="-1">Tim Calcaterra</h2><p class="job">Director, Health Implementation Technical Services/Operations at Voya Financial</p>
       <blockquote>“He excels at simplifying complex challenges, building trust with customers, and advocating for solutions that benefit both internal and external stakeholders.”</blockquote>
       <details><summary>Full recommendation</summary><div class="full"><p>Sean is a great partner and leader who consistently demonstrates strong customer focus, thoughtful leadership, and genuine care for his team. He excels at simplifying complex challenges, building trust with customers, and advocating for solutions that benefit both internal and external stakeholders. His ability to navigate difficult situations with professionalism, clarity, and empathy makes him a trusted advisor and valued colleague. I've greatly appreciated the opportunity to work alongside Sean and would highly recommend him to any organization looking for a customer-centric leader who delivers results while putting people first.</p></div></details>
       <a class="textlink" href="https://www.linkedin.com/in/timcalcaterra/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>View LinkedIn profile</a>
-      <p class="credit">From my LinkedIn recommendations, lightly edited for spelling, grammar and punctuation.</p>
     </article>
-    <article class="detail quote" data-detail="ramoz" hidden>
+    <article class="detail quote" data-detail="ramoz">
       <p class="title">Junior colleague</p>
       <h2 tabindex="-1">Jessica Ramoz</h2><p class="job">Associate Director at Voya Financial</p>
       <blockquote>“I’ve had the privilege of working alongside Sean, and he is one of those rare leaders who elevates everyone around him. He leads with clarity, consistency, and genuine care—qualities that make people want to follow him. As a mentor, he invests in others’ growth, challenges them in meaningful ways, and celebrates their wins as if they were his own. As a peer and colleague, he’s collaborative and someone you can always count on. Sean exemplifies what leadership should look like—supportive, intentional, and committed to helping people thrive.”</blockquote>
       
       <a class="textlink" href="https://www.linkedin.com/in/jessicaramoz/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>View LinkedIn profile</a>
-      <p class="credit">From my LinkedIn recommendations, lightly edited for spelling, grammar and punctuation.</p>
     </article>
-    <article class="detail quote" data-detail="carle" hidden>
+    <article class="detail quote" data-detail="carle">
       <p class="title">Former direct report</p>
-      <h2 tabindex="-1">Jessica Carle</h2><p class="job">Manager, Client Services &amp;amp; Account Management | Employee Benefits Administration | People Leadership | Client Experience | Process Improvement</p>
+      <h2 tabindex="-1">Jessica Carle</h2><p class="job">Manager, Client Services &amp; Account Management | Employee Benefits Administration | People Leadership | Client Experience | Process Improvement</p>
       <blockquote>“I had the opportunity to work closely with Sean, and he’s one of the best leaders I’ve worked with. He leads with purpose, empathy, and integrity while providing candid, actionable feedback in real time that truly helps people grow. He leads by example every day and has a way of bringing out the best in the people around him.”</blockquote>
       
       <a class="textlink" href="https://www.linkedin.com/in/jessica-carle/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>View LinkedIn profile</a>
-      <p class="credit">From my LinkedIn recommendations, lightly edited for spelling, grammar and punctuation.</p>
     </article>
-    <article class="detail quote" data-detail="nixon" hidden>
+    <article class="detail quote" data-detail="nixon">
       <p class="title">Former direct report</p>
       <h2 tabindex="-1">Benjamin Nixon, CRPC®</h2><p class="job">Wealth Consultant with Voya Financial Advisors</p>
       <blockquote>“Sean is a fantastic manager who clearly articulates expectations and drives forward with his team to get results. When Sean managed me directly, his influence and guidance helped me grow into even bigger and better roles. Sean is an asset that can't be overstated to any organization he has been a part of.”</blockquote>
       
       <a class="textlink" href="https://www.linkedin.com/in/benjaminnixon6405265/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>View LinkedIn profile</a>
-      <p class="credit">From my LinkedIn recommendations, lightly edited for spelling, grammar and punctuation.</p>
     </article>
-    <article class="detail quote" data-detail="schwartz" hidden>
+    <article class="detail quote" data-detail="schwartz">
       <p class="title">Direct report</p>
       <h2 tabindex="-1">Harris Schwartz</h2><p class="job">Account Manager at Assurant</p>
-      <blockquote>“Sean is a great, focused manager. He's extremely centered on the task at hand and does a phenomenal job of &amp;quot;rallying the troops.&amp;quot;”</blockquote>
+      <blockquote>“Sean is a great, focused manager. He's extremely centered on the task at hand and does a phenomenal job of &quot;rallying the troops.&quot;”</blockquote>
       
       <a class="textlink" href="https://www.linkedin.com/in/harrisschwartz/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>View LinkedIn profile</a>
-      <p class="credit">From my LinkedIn recommendations, lightly edited for spelling, grammar and punctuation.</p>
     </article>
+    <div class="reading-end"><p class="credit">From my LinkedIn recommendations, lightly edited for spelling, grammar and punctuation.</p><a href="#recommendations" class="textlink">Back to top ↑</a></div>
   </div>
 </section>
 <section class="split tool" data-view="toolkit" hidden>
@@ -719,11 +749,22 @@ dialog{overscroll-behavior:contain}
   <p>Schedule a conversation or email me at <a class="inline" href="mailto:seanmiro1@gmail.com">seanmiro1@gmail.com</a>.</p>
   <div class="actions"><a class="button" href="https://calendly.com/seanmiro/30min" data-calendly-popup target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Schedule a conversation</a><a class="textlink" href="Sean_Miro.vcf" download="Sean_Miro.vcf">Save my contact</a><a class="textlink" href="Sean_Miro_Resume.pdf?v=1.6" download="Sean_Miro_Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Download résumé (PDF)</a></div></div>
 </section>
+<section class="find" data-view="search" aria-label="Portfolio search" hidden>
+  <form role="search" aria-label="Portfolio">
+    <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="portfolio-search" type="search" aria-label="Search the portfolio" placeholder="Roles, skills or companies" autocomplete="off" enterkeyhint="search"/>
+  </form>
+  <p role="status" id="search-status"></p>
+  <ul class="search-results"></ul>
+</section>
+<nav class="pager" aria-label="Page navigation" hidden>
+  <a rel="prev"><span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Previous</span><strong></strong></a>
+  <a rel="next"><span>Next<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><strong></strong></a>
+</nav>
 <noscript><p class="wide">Enable JavaScript for individual case studies. You can also use the résumé, email and LinkedIn links, or&nbsp;<a href="https://strj2152003.github.io/contact-center-toolkit/#aht">open the toolkit</a>.</p></noscript>
 </main>
 <footer><div class="wide">
 <span>© 2026 Sean Miro</span><div class="foot-links"><a href="mailto:seanmiro1@gmail.com">Email</a><a href="https://www.linkedin.com/in/Seanmiro/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><span class="motto">Service Leadership in Practice</span></div><a id="presentation-pi" class="presentation-pi" href="https://seanmiro.com/Aeagle/" target="_blank" rel="noopener noreferrer nofollow" aria-label="Open American Eagle presentation in a new tab" aria-keyshortcuts="Shift+A">π</a></footer>
-<div role="status" class="sr" id="announcement"></div>
 <dialog id="principles" aria-labelledby="how">
 <div class="modal">
 <button class="close" aria-label="Close" autofocus><svg class="icon"><use href="#i-close"/></svg></button>
@@ -738,8 +779,8 @@ dialog{overscroll-behavior:contain}
 'use strict';
 const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
-const banner=$('#banner'), name=$('#name'), menu=$('#menu'), nav=$('#navigation'), dialog=$('#principles');
-const titles={profile:'Business Operations & Transformation Executive',impact:'Career Impact',experience:'Experience',toolkit:'Contact Center Toolkit',recommendations:'Recommendations',connect:'Let’s Connect'};
+const banner=$('#banner'), name=$('#name'), dialog=$('#principles');
+const titles={profile:'Business Operations & Transformation Executive',impact:'Career Impact',experience:'Operations Experience',toolkit:'Contact Center Toolkit',recommendations:'Recommendations',connect:'Let’s Connect',search:'Search'};
 const views=all('[data-view]');
 const aliases={resources:'toolkit',top:'profile',main:'profile',about:'how-i-lead',capabilities:'how-i-lead',schedule:'connect',content:'profile'};
 const profileTitle=document.title;
@@ -761,24 +802,84 @@ $('#lines').innerHTML=Array.from({length:26},(_,i)=>{
   return `<path d="M-20 ${95+210*v} C185 ${345-65*v} 305 ${40+240*v} 655 ${280+80*v} S1050 290 1140 ${232+50*v} C1320 ${185+110*v} 1430 ${340-245*v} 1620 ${102+116*v}"/>`;
 }).join('');
 
-function setMenu(open){
-  menu.setAttribute('aria-expanded',String(open));
-  menu.setAttribute('aria-label',open?'Close menu':'Open menu');
-  menu.querySelector('use').setAttribute('href',open?'#i-close':'#i-menu');
-  nav.classList.toggle('open',open);
+// Only index public portfolio copy. Keep queries out of URLs and analytics.
+const search=$('#portfolio-search'), results=$('.search-results'), status=$('#search-status');
+const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const copy=(root,selector)=>[...root.querySelectorAll(selector)].map(n=>n.textContent.trim()).join(' ');
+const entries=[];
+function addEntry(href,title,context,body,keywords='',full=''){
+  entries.push({href,title,context,body,full,heading:normalize(title),
+    text:normalize([title,context,body,keywords].join(' ')),extra:normalize(full)});
 }
-menu.addEventListener('click',()=>{
-  const opening=menu.getAttribute('aria-expanded')!=='true';
-  setMenu(opening);
-  if(opening)nav.querySelector('a').focus({preventScroll:true});
+const keywords={
+  avp:'health account operations offshore staffing',has:'health account operations automation',
+  rps:'retirement operations contact center call center',hartford:'back office operations',
+  metlife:'call center operations',satisfaction:'BPO outsourcing',leadership:'contact center operations',
+  retirement:'contact center operations',health:'benefits operations',productivity:'workflow automation'
+};
+for(const key of ['experience','impact','recommendations']){
+  const section=$('[data-view="'+key+'"]');
+  section.querySelectorAll('[data-detail]').forEach(article=>{
+    const id=article.dataset.detail;
+    const label=section.querySelector('[data-item="'+id+'"]').textContent;
+    const context=(key==='experience'?'Experience':titles[key])+' · '+article.querySelector('.title').textContent;
+    addEntry('#'+key+'/'+id,article.querySelector('h2').textContent,context,
+      copy(article,':scope > p:not(.title),blockquote'),[label,keywords[id]].join(' '),copy(article,'.full p'));
+  });
+}
+addEntry('#experience','Operations experience','Career history','Explore my roles at Voya Financial, The Hartford, MetLife and more.');
+addEntry('#impact','Career impact','Case studies','Service turnaround, annual savings, productivity and client satisfaction.');
+addEntry('#how-i-lead','How I lead','Leadership',copy(dialog,'h3,p'),'coaching leadership development');
+addEntry('#toolkit',titles.toolkit,'Tools and calculators',copy($('.tool'),'h2,p,label'),'AHT average handle time staffing capacity');
+addEntry('#connect','Let’s connect','Contact',copy($('.contact'),'h2,p,.actions a'),'calendar LinkedIn');
+addEntry('#profile','Sean Miro','Profile',copy($('#introduction'),'p.standfirst')+' '+copy($('.results'),'strong,span'),copy($('#introduction'),'.title'));
+addEntry($('.feature a[href*="Sean_Miro_Resume.pdf"]').getAttribute('href'),'View résumé (PDF)','Résumé','Open my résumé in a new tab.','cv resume');
+function updateSearch(){
+  const q=normalize(search.value);
+  const terms=q.split(' ');
+  const matches=[];
+  for(const entry of entries){
+    const {href,heading,text,extra}=entry;
+    if(!q){
+      if(['#experience','#impact','#how-i-lead','#toolkit'].includes(href))matches.push({entry,score:0});
+      continue;
+    }
+    if(!terms.every(t=>text.includes(t)||extra.includes(t)))continue;
+    const full=terms.some(t=>!text.includes(t));
+    const score=(heading===q?30:0)+(heading.includes(q)?10:0)+
+      terms.filter(t=>heading.includes(t)).length*4+(href.startsWith('#experience')?3:0)-(full?1:0);
+    matches.push({entry,score,full});
+  }
+  matches.sort((a,b)=>b.score-a.score);
+  results.replaceChildren();
+  status.textContent=!q?'Quick links':matches.length?
+    matches.length+(matches.length===1?' result':' results'):'No matches. Try “operations”, “Voya” or “coaching”.';
+  for(const {entry,full} of matches){
+    const li=document.createElement('li'), a=document.createElement('a');
+    a.href=entry.href+(full?'/full':'');
+    if(entry.href.includes('.pdf')){a.target='_blank';a.rel='noopener noreferrer'}
+    const context=document.createElement('small'), title=document.createElement('strong');
+    context.textContent=entry.context;
+    title.textContent=entry.title;
+    a.append(context,title);
+    if(q&&entry.body){
+      const snippet=document.createElement('p');
+      const sentences=(full?entry.full:entry.body).split(/(?<=[.!?])\s+/);
+      const excerpt=sentences.find(s=>terms.some(t=>normalize(s).includes(t)))||sentences[0];
+      snippet.textContent=excerpt.length>160?excerpt.slice(0,160).replace(/\s+\S*$/,'')+'…':excerpt;
+      a.append(snippet);
+    }
+    li.append(a);
+    results.append(li);
+  }
+}
+search.addEventListener('input',updateSearch);
+search.form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(normalize(search.value))results.querySelector('a')?.focus();
 });
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}
-});
-document.addEventListener('focusin',e=>{
- if(nav.classList.contains('open')&&!nav.contains(e.target)&&!menu.contains(e.target))setMenu(false);
-});
-window.matchMedia('(max-width: 1000px)').addEventListener('change',()=>setMenu(false));
+updateSearch();
+
 function parseRoute(hash){
   let [key,detail]=hash.slice(1).toLowerCase().split('/');
   if(key.startsWith('rec-')){detail=key.slice(4);key='recommendations'}
@@ -791,11 +892,41 @@ function showPrinciples(){
   eventCount('view-about','Section viewed • about',true);
   eventCount('view-capabilities','Section viewed • capabilities',true);
 }
-let previous='', preservePick=false;
-function render(first=false){
+// The header is the source of truth for the page order.
+const pages=all('#navigation a, .bar .connect');
+function setPager(key){
+  const index=pages.findIndex(a=>a.dataset.go===key);
+  const prev=pages[index-1], next=pages[index+1]||pages[0];
+  $('.pager').hidden=false;
+  for(const [rel,page] of [['prev',prev],['next',next]]){
+    const link=$('.pager [rel="'+rel+'"]');
+    link.hidden=!page;
+    if(!page)continue;
+    link.href=page.hash;
+    link.querySelector('strong').textContent=page.textContent;
+  }
+}
+
+// Show the current entry in the desktop index as the reader scrolls.
+let articles=[], indexLinks=[], activeLink;
+function markCurrent(){
+  if(!indexLinks.length||innerWidth<=760)return;
+  const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+  const focused=articles.findIndex(article=>article.contains(document.activeElement)&&article.getBoundingClientRect().top>=0);
+  const i=atEnd?(focused>=0?focused:articles.length-1):
+    articles.findLastIndex(article=>article.getBoundingClientRect().top<=innerHeight*.3);
+  const link=indexLinks[Math.max(0,i)];
+  if(link===activeLink)return;
+  activeLink?.removeAttribute('aria-current');
+  link.setAttribute('aria-current','location');
+  activeLink=link;
+}
+window.addEventListener('scroll',markCurrent,{passive:true});
+window.addEventListener('resize',markCurrent);
+
+function render(first=false,restore=null){
   const {key,detail,showPrinciples:openPrinciples}=parseRoute(location.hash);
   if(dialog.open&&!openPrinciples)dialog.close();
-  setMenu(false);
   const isHome=key==='profile';
   document.body.dataset.page=key;
   $('#introduction').hidden=!isHome;
@@ -811,43 +942,35 @@ function render(first=false){
     if(a.dataset.go===key)a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
-  const choices=[...current.querySelectorAll('[data-detail]')];
-  const chosen=choices.find(x=>x.dataset.detail===detail)||choices[0];
+  setPager(key);
+  articles=[...current.querySelectorAll('[data-detail]')];
+  indexLinks=[...current.querySelectorAll('[data-item]')];
+  const chosen=articles.find(article=>article.dataset.detail===detail);
   let caption='';
   if(chosen){
-    const id=chosen.dataset.detail;
-    choices.forEach(article=>article.hidden=chosen!==article);
-    current.querySelectorAll('[data-item]').forEach(a=>{
-      if(a.dataset.item===id)a.setAttribute('aria-current','true');
-      else a.removeAttribute('aria-current');
-    });
-    const select=current.querySelector('select');
-    select.value=id;
-    const heading=chosen.querySelector('h2');
-    caption=heading.textContent;
-    if(previous===key&&preservePick){
-      target=select;
-      $('#announcement').textContent=caption;
-    }else if(detail)target=heading;
+    target=chosen.querySelector('h2');
+    caption=target.textContent;
+    if(location.hash.endsWith('/full')&&chosen.querySelector('details'))chosen.querySelector('details').open=true;
     if(key==='impact')eventCount('case-study-toggle','Read case study • '+caption);
   }
+  if(key==='search')target=search;
   document.title=isHome?profileTitle:[caption,titles[key],'Sean Miro'].filter(Boolean).join(' | ');
   const sectionId=key==='toolkit'?'resources':key;
   eventCount('view-'+sectionId,'Section viewed • '+sectionId,true);
-  if(!first&&!preservePick){
-    if(target)target.focus({preventScroll:true});
-    window.scrollTo(0,0);
+  if(restore){
+    window.scrollTo(0,restore.y);
+    const origin=all('a').find(a=>a.hash===restore.hash&&a.getClientRects().length&&
+      a.getBoundingClientRect().bottom>0&&a.getBoundingClientRect().top<innerHeight);
+    (origin||target).focus({preventScroll:true});
+  }else if(!first||chosen||key==='search'){
+    target.focus({preventScroll:true});
+    if(chosen)chosen.scrollIntoView({block:'start'});
+    else window.scrollTo(0,0);
   }
+  markCurrent();
   if(openPrinciples)showPrinciples();
-  previous=key;
-  preservePick=false;
 }
-all('select[data-select]').forEach(select=>select.addEventListener('change',()=>{
-  preservePick=true;
-  location.hash=select.dataset.select+'/'+select.value;
-}));
 document.addEventListener('click',e=>{
-  if(!menu.contains(e.target)&&nav.classList.contains('open'))setMenu(false);
   const a=e.target.closest('a');
   if(!a)return;
   const href=a.getAttribute('href')||'';
@@ -856,7 +979,13 @@ document.addEventListener('click',e=>{
     e.preventDefault();(document.body.dataset.page==='profile'?name:$('#main')).focus();return;
   }
   if(plain&&href==='#how-i-lead'){e.preventDefault();showPrinciples();return}
-  if(plain&&href.startsWith('#')&&href===location.hash){e.preventDefault();render()}
+  if(plain&&href.startsWith('#')){
+    if(href===location.hash){e.preventDefault();render()}
+    else {
+      // Let Back return to the link in the long list or search results.
+      history.replaceState({...history.state,returnTo:{y:scrollY,hash:href}},'');
+    }
+  }
   if(href.startsWith('mailto:'))eventCount('email-contact','Email contact click');
   if(href.includes('Sean_Miro_Resume.pdf'))eventCount('resume-download','Résumé download click');
   if(href.endsWith('.vcf'))eventCount('vcard-download','Save contact');
@@ -879,7 +1008,7 @@ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 dialog.addEventListener('close',()=>{
  if(parseRoute(location.hash).showPrinciples)history.replaceState(null,'','#profile');
 });
-window.addEventListener('hashchange',()=>render());
+window.addEventListener('hashchange',()=>render(false,history.state?.returnTo));
 window.addEventListener('message',e=>{
  if(e.origin!=='https://calendly.com'||e.data?.event!=='calendly.event_scheduled')return;
  if(!e.source||!all('iframe').some(f=>f.contentWindow===e.source))return;
