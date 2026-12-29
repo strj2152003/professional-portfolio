@@ -497,8 +497,10 @@ footer .foot-links{display:flex;justify-content:center;align-items:center;gap:1.
 }
 
 /* Profile highlights and visible leadership philosophy. */
-.stat strong.turnaround-value{font-size:clamp(1.7rem,2.65vw,2.55rem);line-height:1.14;letter-spacing:-.035em}
-.turnaround-value .turnaround-to{display:block;color:inherit;font:inherit;max-width:none}
+.stat strong.turnaround-value{font-size:clamp(1.7rem,2.65vw,2.55rem);line-height:1.14;letter-spacing:-.035em;width:fit-content;max-width:100%;text-align:center}
+.turnaround-value .turnaround-from,.turnaround-value .turnaround-to{display:block;color:inherit;font:inherit;max-width:none}
+.turnaround-value .turnaround-from{font-size:.83em;margin-bottom:.16em}
+.turnaround-value small{font-size:.54em;vertical-align:.14em;letter-spacing:0}
 .principles{width:var(--column);margin:0 auto;padding:clamp(1.7rem,4vw,3rem) 0 clamp(2.3rem,5vw,4rem);border-top:1px solid var(--line)}
 .principles h2{font-size:clamp(1.8rem,2.8vw,2.55rem);margin-bottom:.8rem}
 .principles .lead-intro{max-width:48rem;color:#344c62;margin-bottom:1.7rem;line-height:1.55}
@@ -513,7 +515,7 @@ footer .foot-links{display:flex;justify-content:center;align-items:center;gap:1.
 footer .wide{padding-right:0}
 @media(max-width:1000px){.principles-grid{grid-template-columns:1fr;gap:1.3rem}.principles-grid h3{margin-bottom:.4rem}.after{flex-wrap:wrap}}
 @media(max-width:760px){
-  .stat:has(.turnaround-value){grid-template-columns:43% minmax(0,1fr);gap:.7rem}
+  .results .stat{grid-template-columns:43% minmax(0,1fr);gap:.7rem}
   .stat strong.turnaround-value{font-size:clamp(1.12rem,4.1vw,1.6rem);line-height:1.2}
   .turnaround-value .turnaround-to{white-space:nowrap}
   .principles{padding-top:1.5rem}.principles-grid p{line-height:1.55}
@@ -571,7 +573,7 @@ footer .wide{padding-right:0}
 <section data-view="profile" aria-labelledby="results-heading">
  <h2 id="results-heading" class="sr">Selected results at Voya Financial</h2>
  <div class="results">
-   <a class="stat" href="#impact/turnaround"><strong class="turnaround-value">1 month <span class="turnaround-to">→ 24–48 hours</span></strong><span>Client request turnaround</span></a>
+   <a class="stat" href="#impact/turnaround"><strong class="turnaround-value"><span class="turnaround-from">1 month</span> <span class="turnaround-to"><small>to</small> 24–48 hours</span></strong><span>Client request turnaround</span></a>
    <a class="stat" href="#impact/health"><strong>~$1.5M</strong><span>Annual savings in health account operations</span></a>
    <a class="stat" href="#impact/leadership"><strong>300</strong><span>Employees on the global service team I led</span></a>
  </div>
@@ -581,8 +583,8 @@ footer .wide{padding-right:0}
    <p class="lead-intro">After more than 25 years in financial services, from personal banking to leading retirement and health account operations, I've come to rely on three habits.</p>
    <div class="principles-grid">
     <div><h3>No one should have to wonder who's handling it.</h3><p>Launching a benefits program is stressful for an employer, and silence makes it worse. At Voya, my team joined implementation meetings from the start. By the handoff, clients already knew us, knew who owned each open issue, and knew when they'd hear from us.</p></div>
-    <div><h3>People grow by doing the work.</h3><p>Coaching and development plans matter most when they lead to real responsibility. In Health Account Solutions, four people on my team earned promotions, including one who advanced into a manager role.</p></div>
-    <div><h3>One complaint is rarely just one complaint.</h3><p>When a client runs into a problem, my first question is who else it might be affecting. At Voya, that meant working across teams to fix recurring issues at the source, and client escalations dropped 30%.</p></div>
+    <div><h3>People grow by doing the work.</h3><p>Coaching and development plans matter most when they lead to real responsibility. Throughout my career, many team members I’ve coached have earned promotions, with some advancing into leadership roles.</p></div>
+    <div><h3>One complaint is rarely just one complaint.</h3><p>When a client raises a concern, my first question is: Who else might be affected? That means looking beyond the individual issue and working across teams to address recurring problems at the source. In one example, that approach helped <a class="inline" href="#impact/turnaround">reduce client escalations by 30%</a>.</p></div>
    </div>
    <div class="actions"><a class="textlink" href="#experience">View experience</a></div>
  </section>
