@@ -9,6 +9,31 @@
 <title>Sean Miro | Business Operations &amp; Transformation Executive</title>
 <!-- Canonical URL -->
 <link rel="canonical" href="https://seanmiro.com/"/>
+<link rel="sitemap" type="application/xml" href="https://seanmiro.com/sitemap.xml"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://seanmiro.com/#person",
+  "name": "Sean Miro",
+  "url": "https://seanmiro.com/",
+  "image": "https://seanmiro.com/headshot.jpg",
+  "jobTitle": "Business Operations & Transformation Executive",
+  "description": "Service operations and transformation leader with more than 25 years of experience in financial services.",
+  "sameAs": [
+    "https://www.linkedin.com/in/Seanmiro/"
+  ],
+  "knowsAbout": [
+    "Service operations",
+    "Contact center management",
+    "Client services",
+    "Operational excellence",
+    "Business transformation",
+    "Leadership development",
+    "Outsourcing governance"
+  ]
+}
+</script>
 
 <!-- Open Graph / LinkedIn / Facebook -->
 <meta property="og:type" content="website"/>
@@ -91,21 +116,15 @@ body:not([data-page=profile]) .banner{padding:1.25rem 1rem 2.8rem;font-size:clam
 .intro h2{font-size:clamp(3.4rem,4.9vw,4.6rem);letter-spacing:-.045em;line-height:1.02;margin-left:-.035em}
 .title{font:650 .9rem/1.4 var(--ui);color:var(--accent);text-transform:uppercase;letter-spacing:.116em;margin-top:.65rem}
 .standfirst{font-size:clamp(1.32rem,1.75vw,1.68rem);line-height:1.34;letter-spacing:-.018em;margin:1.4rem 0 1.45rem;color:#0f395f}
-.intro p:not(.title,.standfirst),.detail p:not(.title,.standfirst,.credit,.job),.split p,.modal p{margin-top:.84rem;color:#344c62;text-wrap:pretty}
+.intro p:not(.title,.standfirst),.detail p:not(.title,.standfirst,.credit,.job),.split p{margin-top:.84rem;color:#344c62;text-wrap:pretty}
 .inline{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:#6797b7}
 .inline:hover{text-decoration-thickness:2px;color:#062f55}
 .actions{margin-top:1.75rem}
 footer{font-size:.9rem;color:#52677c}
 footer .wide{border-top:1px solid var(--line);min-height:4.1rem;gap:.6rem}
 footer .wide .motto{font-family:var(--serif);font-style:italic;font-size:1rem}
-dialog{border:0;border-radius:1rem;padding:0;width:min(38rem,92vw);max-height:88dvh;color:var(--ink);box-shadow:0 20px 80px #0927455e}
-dialog::backdrop{background:#03162cc2}
-.modal{position:relative;padding:clamp(1.5rem,4vw,3rem)}
-.modal h2{font-size:2.15rem;padding-right:1rem}
-.modal h3,.case h3{margin-top:1.4rem}
-.modal p,.case p:not(.title){margin-top:.28rem!important}
-.modal .button{margin-top:1.8rem}
-.close{position:absolute;top:.9rem;right:.9rem;display:grid;place-items:center;padding:.55rem;border-radius:50%;background:#eef4fa}
+.case h3{margin-top:1.4rem}
+.case p:not(.title){margin-top:.28rem!important}
 .contact h2{font-size:clamp(1.8rem,2.7vw,2.55rem);line-height:1.13;margin-bottom:1.3rem}
 [data-page=profile] .mast{background:radial-gradient(ellipse 40% 112% at 76% 70%,#215d85 0%,transparent 89%),linear-gradient(124deg,#071d38,#0f3858 95%)}
 [data-page=profile] .waves{opacity:.35}
@@ -263,7 +282,6 @@ summary{cursor:pointer;color:var(--accent);font-size:1rem;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .feature .standfirst{text-wrap:balance;min-height:0}.stat span{max-width:17rem}.after p{font-size:1.25rem}
-.close .icon{pointer-events:none}
 #navigation a:focus-visible,.mast :focus-visible{outline-color:#fff}
 .banner{color:#fff}
 .detail h2,.tool>div>h2{font-size:clamp(1.8rem,2.8vw,2.55rem)}
@@ -275,7 +293,6 @@ input:invalid{border-color:#a43416}
 .after .textlink{flex:none}
 .detail,[data-view],.contact{overflow-wrap:break-word}
 .index a{min-height:44px}
-.close{min-width:44px;min-height:44px}
 .index a[aria-current]:hover{background:#e7f2fb}
 [aria-current]:focus-visible{outline-offset:1px}
 .mast .textlink:hover,.mast .textlink:focus-visible{color:white;border-color:#a0e7ef}
@@ -284,19 +301,10 @@ footer .wide{padding-block:.55rem;padding-right:1.75rem;flex-wrap:wrap}
 footer .foot-links{display:flex;justify-content:center;align-items:center;gap:1.5rem;flex-wrap:wrap}
 .foot-links a{font-size:.95rem;color:#164f7d;font-weight:600;padding:.55rem .1rem}
 .foot-links a:hover{text-decoration:underline;text-underline-offset:4px}
-footer .presentation-pi{position:absolute;right:max(3px,env(safe-area-inset-right));bottom:0;display:grid;place-items:center;width:44px;height:44px;color:#61768a;font:normal 17px/1 Georgia,serif;border-radius:6px}
 @media screen{
  [data-page=profile] footer{background:#e2f7fb}
  [data-page=profile] footer .wide{border-top-color:transparent}
- [data-page=profile] footer .presentation-pi{color:inherit}
 }
-footer .presentation-pi:hover,footer .presentation-pi:focus-visible{color:#164f7d;background:#e9f2fb}
-footer .presentation-pi:focus-visible{outline:2px solid #164f7d;outline-offset:-3px}
-body:has(dialog[open]){overflow:hidden}
-dialog{overscroll-behavior:contain}
-#principles .actions{margin-top:1.5rem}
-#principles .actions .button{margin:0}
-#principles .actions a{font-size:1rem}
 @media(max-width:1000px){
   .headshot{max-width:18rem}
   .feature .title{max-width:25rem;text-wrap:balance}
@@ -480,7 +488,7 @@ dialog{overscroll-behavior:contain}
 .search-results p{font-size:1rem;line-height:1.45;color:#314c63}
 
 @media print{
-  .bar,.waves,.actions,.foot-links,.presentation-pi,.library-index,.after,.modal,.skip,.pager,.reading-end,.find{display:none!important}
+  .bar,.waves,.actions,.foot-links,.library-index,.after,.skip,.pager,.reading-end,.find{display:none!important}
   .detail{break-inside:avoid}
  body,.mast,.mast *{background:white!important;color:#102e4c!important}
  .library,.split,.bio{display:block}
@@ -488,6 +496,30 @@ dialog{overscroll-behavior:contain}
  .feature,.library,.split,.bio,.results{padding-block:1.2rem}
 }
 
+/* Profile highlights and visible leadership philosophy. */
+.stat strong.turnaround-value{font-size:clamp(1.7rem,2.65vw,2.55rem);line-height:1.14;letter-spacing:-.035em}
+.turnaround-value .turnaround-to{display:block;color:inherit;font:inherit;max-width:none}
+.principles{width:var(--column);margin:0 auto;padding:clamp(1.7rem,4vw,3rem) 0 clamp(2.3rem,5vw,4rem);border-top:1px solid var(--line)}
+.principles h2{font-size:clamp(1.8rem,2.8vw,2.55rem);margin-bottom:.8rem}
+.principles .lead-intro{max-width:48rem;color:#344c62;margin-bottom:1.7rem;line-height:1.55}
+.principles-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3vw,3rem)}
+.principles-grid h3{color:#124e79;margin-bottom:.7rem;font-size:1.1rem}
+.principles-grid p{color:#344c62;line-height:1.6}
+.principles .actions{margin-top:1.6rem}
+.detail.role p.role-date{font-size:.95rem;color:#516b80;font-weight:500;margin-top:-.65rem}
+.earlier-career{border-top:1px solid #bed3e3;margin-top:clamp(2rem,5vw,3.75rem);padding-top:1.5rem;margin-bottom:1.25rem}
+.earlier-career h2{font-size:clamp(1.65rem,2.4vw,2.15rem)}
+.resume-note{font:600 .98rem/1.5 var(--ui);color:#124e79;flex-shrink:0}
+footer .wide{padding-right:0}
+@media(max-width:1000px){.principles-grid{grid-template-columns:1fr;gap:1.3rem}.principles-grid h3{margin-bottom:.4rem}.after{flex-wrap:wrap}}
+@media(max-width:760px){
+  .stat:has(.turnaround-value){grid-template-columns:43% minmax(0,1fr);gap:.7rem}
+  .stat strong.turnaround-value{font-size:clamp(1.12rem,4.1vw,1.6rem);line-height:1.2}
+  .turnaround-value .turnaround-to{white-space:nowrap}
+  .principles{padding-top:1.5rem}.principles-grid p{line-height:1.55}
+  .after{padding-bottom:1.3rem}.resume-note{flex-shrink:1}
+  .detail.role p.role-date{font-size:.9rem}
+}
 </style>
 </head>
 <body data-page="profile">
@@ -539,11 +571,21 @@ dialog{overscroll-behavior:contain}
 <section data-view="profile" aria-labelledby="results-heading">
  <h2 id="results-heading" class="sr">Selected results at Voya Financial</h2>
  <div class="results">
+   <a class="stat" href="#impact/turnaround"><strong class="turnaround-value">1 month <span class="turnaround-to">→ 24–48 hours</span></strong><span>Client request turnaround</span></a>
+   <a class="stat" href="#impact/health"><strong>~$1.5M</strong><span>Annual savings in health account operations</span></a>
    <a class="stat" href="#impact/leadership"><strong>300</strong><span>Employees on the global service team I led</span></a>
-   <a class="stat" href="#impact/model"><strong>~2,500</strong><span>Clients supported by the service model I designed</span></a>
-   <a class="stat" href="#impact/health"><strong>~$1.5M</strong><span>Annual savings from simplifying operations</span></a>
  </div>
- <div class="after"><p>I’m exploring leadership roles in client services, operations and business transformation.</p><a href="#how-i-lead" class="textlink" aria-haspopup="dialog">How I lead</a></div>
+ <div class="after"><p>I’m exploring senior leadership roles in client services, operations and business transformation, as well as select fractional COO work.</p><a class="resume-note textlink" href="mailto:seanmiro1@gmail.com?subject=R%C3%A9sum%C3%A9%20request">Résumé available on request</a></div>
+ <section id="principles" class="principles" aria-labelledby="how-i-lead">
+   <h2 id="how-i-lead" tabindex="-1">How I lead</h2>
+   <p class="lead-intro">After more than 25 years in financial services, from personal banking to leading retirement and health account operations, I've come to rely on three habits.</p>
+   <div class="principles-grid">
+    <div><h3>No one should have to wonder who's handling it.</h3><p>Launching a benefits program is stressful for an employer, and silence makes it worse. At Voya, my team joined implementation meetings from the start. By the handoff, clients already knew us, knew who owned each open issue, and knew when they'd hear from us.</p></div>
+    <div><h3>People grow by doing the work.</h3><p>Coaching and development plans matter most when they lead to real responsibility. In Health Account Solutions, four people on my team earned promotions, including one who advanced into a manager role.</p></div>
+    <div><h3>One complaint is rarely just one complaint.</h3><p>When a client runs into a problem, my first question is who else it might be affecting. At Voya, that meant working across teams to fix recurring issues at the source, and client escalations dropped 30%.</p></div>
+   </div>
+   <div class="actions"><a class="textlink" href="#experience">View experience</a></div>
+ </section>
 </section>
 
 <section data-view="impact" class="library" aria-label="Case studies" hidden>
@@ -554,10 +596,6 @@ dialog{overscroll-behavior:contain}
       <a href="#impact/turnaround" data-item="turnaround">Service turnaround</a>
       <a href="#impact/leadership" data-item="leadership">Global team leadership</a>
       <a href="#impact/health" data-item="health">Operating cost savings</a>
-      <a href="#impact/retirement" data-item="retirement">Service efficiency</a>
-      <a href="#impact/satisfaction" data-item="satisfaction">Client satisfaction</a>
-      <a href="#impact/productivity" data-item="productivity">Team productivity</a>
-      <a href="#impact/escalations" data-item="escalations">Fewer escalations</a>
       <a href="#impact/model" data-item="model">Service design</a>
       <a href="#impact/growth" data-item="growth">Winning partnerships</a>
     </nav>
@@ -566,64 +604,36 @@ dialog{overscroll-behavior:contain}
     <article class="detail case" data-detail="turnaround">
       <p class="title">Health Account Solutions</p><h2 tabindex="-1">From a month to 24–48 hours</h2>
       <h3>The challenge</h3><p>When our Plan Management team was new, requests took about a month to complete.</p>
-      <h3>What I did</h3><p>I reorganized staffing and work assignments to better align capacity with client demand. By establishing clearer ownership and adjusting resources as workloads shifted, I helped the team deliver faster and more consistent service.</p>
-      <h3>The result</h3><p>We brought turnaround down to 24–48 hours.</p>
+      <h3>What I did</h3><p>I changed how we staffed and assigned work across a team of 30, shifting resources as workloads changed and clarifying who owned each request. I also used recurring client complaints to identify problems that needed to be fixed across departments.</p>
+      <h3>The result</h3><p>We brought client request turnaround down from about a month to 24–48 hours and reduced client escalations by 30%.</p>
       <div class="actions"><a class="textlink" href="#recommendations/cheryl">Read Cheryl Taylor’s perspective</a><a class="textlink" href="#experience/avp">View experience</a></div>
     </article>
     <article class="detail case" data-detail="leadership">
-      <p class="title">Retirement Readiness Service Center</p><h2 tabindex="-1">One service standard across a global team</h2>
+      <p class="title">Retirement Readiness Service Center</p><h2 tabindex="-1">Leading a global service organization</h2>
       <h3>The challenge</h3><p>Our U.S. and offshore teams handled retirement questions by phone, email and chat. Clients needed consistent answers across all three channels.</p>
-      <h3>What I did</h3><p>I coached and developed 10 leaders across our U.S. and offshore operations, establishing consistent service expectations, strengthening accountability and using performance data to guide improvements across phone, email and chat.</p>
-      <h3>The result</h3><p>Our 300-person organization supported 47,000 client companies and their advisors.</p>
+      <h3>What I did</h3><p>I set common service expectations for our U.S. and offshore teams and coached 10 leaders to use service data across phone, email and chat to address performance gaps. We standardized procedures and shared knowledge across teams so clients could receive consistent support.</p>
+      <h3>The result</h3><p>Our 300-person organization supported 47,000 client companies and their advisors while maintaining client satisfaction at 95% or higher.</p>
       <div class="actions"><a class="textlink" href="#recommendations/dave">Read Dave Harman’s perspective</a><a class="textlink" href="#experience/rps">View experience</a></div>
     </article>
     <article class="detail case" data-detail="health">
-      <p class="title">Health Account Solutions</p><h2 tabindex="-1">Lower operating costs for health accounts</h2>
-      <h3>The challenge</h3><p>As AVP, I needed to reduce costs while protecting the client experience and managing operational risk.</p>
-      <h3>What I did</h3><p>I partnered with leaders across multiple departments to simplify operational processes, identify inefficiencies and improve how we allocated resources, while remaining focused on the client experience and operational risk.</p>
-      <h3>The result</h3><p>We saved approximately $1.5 million a year in health account operations.</p>
+      <p class="title">Health Account Solutions</p><h2 tabindex="-1">Reducing costs through process improvement</h2>
+      <h3>The challenge</h3><p>Across health account and retirement operations, I needed to reduce costs without sacrificing service quality or increasing operational risk.</p>
+      <h3>What I did</h3><p>In Health Account Solutions, I worked with leaders across departments to simplify processes and reduce average handle time from more than 11 minutes to about seven. In retirement services, I used performance data across phone, email and chat to redesign workflows and guide leadership coaching.</p>
+      <h3>The result</h3><p>We achieved approximately $1.5 million in annual savings in health account operations and approximately $1 million in annualized savings in retirement services.</p>
       <div class="actions"><a class="textlink" href="#recommendations/cheryl">Read Cheryl Taylor’s perspective</a><a class="textlink" href="#experience/avp">View experience</a></div>
-    </article>
-    <article class="detail case" data-detail="retirement">
-      <p class="title">Retirement Readiness Service Center</p><h2 tabindex="-1">Lower costs across phone, email and chat</h2>
-      <h3>The challenge</h3><p>Our retirement service center needed to work more efficiently while maintaining service quality.</p>
-      <h3>What I did</h3><p>I analyzed service performance across phone, email and chat to identify opportunities to improve efficiency. I used those insights to redesign workflows and guide leadership coaching while maintaining service quality.</p>
-      <h3>The result</h3><p>The retirement service center achieved approximately $1 million in annualized savings.</p>
-      <div class="actions"><a class="textlink" href="#recommendations/juan">Read Juan Valentín’s perspective</a><a class="textlink" href="#experience/rps">View experience</a></div>
-    </article>
-    <article class="detail case" data-detail="satisfaction">
-      <p class="title">Retirement Readiness Service Center</p><h2 tabindex="-1">Consistent service across teams</h2>
-      <h3>The challenge</h3><p>Clients needed the same quality of service whether they reached an in-house team or an outsourced partner.</p>
-      <h3>What I did</h3><p>I worked with domestic and offshore leaders to align service expectations, strengthen knowledge sharing, standardize procedures and address gaps that could lead to inconsistent client experiences.</p>
-      <h3>The result</h3><p>We maintained client satisfaction at or above 95%.</p>
-      <div class="actions"><a class="textlink" href="#recommendations/tim">Read Tim Calcaterra’s perspective</a><a class="textlink" href="#experience/rps">View experience</a></div>
-    </article>
-    <article class="detail case" data-detail="productivity">
-      <p class="title">Health Account Solutions</p><h2 tabindex="-1">Fewer errors and faster answers</h2>
-      <h3>The challenge</h3><p>Errors early in the process slowed us down when clients needed help.</p>
-      <h3>What I did</h3><p>I introduced data validation checks and automated key steps within existing workflows, allowing the team to identify errors earlier, reduce unnecessary rework and resolve client requests more efficiently.</p>
-      <h3>The result</h3><p>Our productivity rose 40% as we reduced errors and resolved client issues faster.</p>
-      <div class="actions"><a class="textlink" href="#recommendations/juan">Read Juan Valentín’s perspective</a><a class="textlink" href="#experience/has">View experience</a></div>
-    </article>
-    <article class="detail case" data-detail="escalations">
-      <p class="title">Health Account Solutions</p><h2 tabindex="-1">Fewer clients needed to escalate</h2>
-      <h3>The challenge</h3><p>We kept seeing the same service issues in client complaints.</p>
-      <h3>What I did</h3><p>Rather than treating each client escalation as an isolated event, I combined client feedback with operational performance data to identify recurring issues and partnered across departments to address their root causes.</p>
-      <h3>The result</h3><p>We reduced client escalations by 30%.</p>
-      <div class="actions"><a class="textlink" href="#recommendations/tim">Read Tim Calcaterra’s perspective</a><a class="textlink" href="#experience/avp">View experience</a></div>
     </article>
     <article class="detail case" data-detail="model">
       <p class="title">Health Account Solutions</p><h2 tabindex="-1">Service matched to each client’s needs</h2>
       <h3>The challenge</h3><p>Some clients needed more hands-on support because their plans were more complex.</p>
-      <h3>What I did</h3><p>I designed a tiered service structure by assessing client needs and workloads, grouping accounts by complexity and assigning specialists where clients needed more dedicated support. I also wanted the model to better engage team members by giving them clearer ownership of their work and opportunities to develop their expertise.</p>
-      <h3>The result</h3><p>The Plan Management team used this model to support approximately 2,500 clients.</p>
+      <h3>What I did</h3><p>I grouped accounts by plan complexity and assigned specialists where clients needed more dedicated support. The tiered structure gave team members clearer ownership and opportunities to grow their expertise. I also introduced data validation checks and automated workflow steps to catch errors earlier.</p>
+      <h3>The result</h3><p>The Plan Management team supported approximately 2,500 clients through this model. Data checks and workflow automation also improved team productivity by 40%.</p>
       <div class="actions"><a class="textlink" href="#recommendations/cheryl">Read Cheryl Taylor’s perspective</a><a class="textlink" href="#experience/has">View experience</a></div>
     </article>
     <article class="detail case" data-detail="growth">
       <p class="title">Enterprise partnerships</p><h2 tabindex="-1">Helping win new partnerships</h2>
       <h3>The challenge</h3><p>Prospective clients wanted to understand how our service teams could meet their business needs.</p>
-      <h3>What I did</h3><p>I collaborated with senior executives throughout the business development process, represented service operations during finalist presentations, demonstrated how our service capabilities aligned with prospective clients' needs and supported contract negotiations.</p>
-      <h3>The result</h3><p>I helped secure partnerships with firms that together managed more than $40 billion in assets. The $40 billion refers exclusively to assets those firms managed for their clients.</p>
+      <h3>What I did</h3><p>I partnered with senior executives to represent service operations in finalist presentations, explaining how our teams and service capabilities would support each prospective client. I also supported contract negotiations.</p>
+      <h3>The result</h3><p>I helped win partnerships with firms that together managed more than $40 billion in client assets.</p>
       <div class="actions"><a class="textlink" href="#recommendations/juan">Read Juan Valentín’s perspective</a><a class="textlink" href="#experience/avp">View experience</a></div>
     </article>
     <div class="reading-end"><a href="#impact" class="textlink">Back to top ↑</a></div>
@@ -646,20 +656,21 @@ dialog{overscroll-behavior:contain}
   </div>
   <div class="reading">
     <article class="detail role" data-detail="avp">
-      <p class="title">Voya Financial</p><h2 tabindex="-1">AVP, Health Account Solutions</h2>
+      <p class="title">Voya Financial</p><h2 tabindex="-1">AVP, Health Account Solutions</h2><p class="role-date">Aug 2025 – Jun 2026</p>
       <p class="standfirst">When I took on responsibility for Plan Management, client requests were taking about a month to resolve. We brought that down to 24–48 hours.</p><p>I led a team of 30, including offshore colleagues, and changed how we staffed and assigned work. We also fixed the problems clients kept raising, which cut escalations by 30%, and simplified operations to save about $1.5 million a year.</p>
       <div class="actions"><a class="textlink" href="#impact/turnaround">View case study</a></div>
     </article>
     <article class="detail role" data-detail="has">
-      <p class="title">Voya Financial</p><h2 tabindex="-1">Director, Health Account Solutions</h2>
-      <p class="standfirst">Clients with complex plans need a different kind of support, so I designed a service model around that.</p><p>The model provided approximately 2,500 clients with support tailored to their needs. I also introduced data checks and automation to identify errors earlier, improving team productivity by 40%.</p>
+      <p class="title">Voya Financial</p><h2 tabindex="-1">Director, Health Account Solutions</h2><p class="role-date">Nov 2024 – Aug 2025</p>
+      <p class="standfirst">I designed a tiered service model to match the level of support to each client’s plan complexity.</p><p>The model supported approximately 2,500 clients while giving team members clearer ownership and opportunities to develop their expertise. I also introduced data checks and automation to identify errors earlier, improving team productivity by 40%.</p>
       <div class="actions"><a class="textlink" href="#impact/model">View case study</a></div>
     </article>
     <article class="detail role" data-detail="rps">
-      <p class="title">Voya Financial</p><h2 tabindex="-1">Director, Retirement Readiness Service Center</h2>
+      <p class="title">Voya Financial</p><h2 tabindex="-1">Director, Retirement Readiness Service Center</h2><p class="role-date">Apr 2014 – Nov 2024</p>
       <p class="standfirst">Leading a global service organization of 300 employees and 10 leaders, supporting 47,000 client companies, required a consistent standard of service.</p><p>I coached leaders across our U.S. and offshore teams and used service data to improve how we handled phone, email and chat. Client satisfaction stayed at 95% or higher while we saved about $1 million a year.</p>
       <div class="actions"><a class="textlink" href="#impact/leadership">View case study</a></div>
     </article>
+    <div class="earlier-career"><h2>Earlier career</h2></div>
     <article class="detail role" data-detail="hartford">
       <p class="title">The Hartford</p><h2 tabindex="-1">Operations Manager</h2>
       <p class="standfirst">I oversaw the operational processes annuity clients depended on, including accurate transaction processing, commissions and payment disbursements.</p><p>When a concern was escalated, my team investigated it and resolved it.</p>
@@ -702,55 +713,55 @@ dialog{overscroll-behavior:contain}
   <div class="reading">
     <article class="detail quote" data-detail="dave">
       <p class="title">Former direct manager</p>
-      <h2 tabindex="-1">Dave Harman</h2><p class="job">VP, Global Operations Executive | Customer Operations Transformation | Building High-Trust Teams at Global Scale</p>
+      <h2 tabindex="-1">Dave Harman</h2><p class="job">VP, Global Operations Executive</p>
       <blockquote>“He is well known for building strong, highly engaged teams and creating an environment where people feel supported, valued, and empowered to do their best work.”</blockquote>
       <details><summary>Full recommendation</summary><div class="full"><p>As someone who has had the privilege of leading Sean, I can confidently say he is a remarkable individual with an impressive depth of skills and qualities.</p><p>Sean is an exceptional people and operations leader. He is well known for building strong, highly engaged teams and creating an environment where people feel supported, valued, and empowered to do their best work. He combines professionalism with genuine warmth and empathy, qualities that earn trust from employees, internal partners, and customers alike.</p><p>He is also an analytical problem solver with a strong continuous improvement mindset. He brings deep subject matter expertise, strong operational discipline, and an ability to build productive relationships across functions. He is equally comfortable working through complex business challenges, improving processes, and partnering with customers to deliver better outcomes.</p><p>Sean is a leader who makes meaningful impact on the organizations he serves. He's a true asset to any company looking for a thoughtful, collaborative leader who can build strong teams and deliver results.</p></div></details>
     </article>
     <article class="detail quote" data-detail="cheryl">
       <p class="title">Senior colleague</p>
-      <h2 tabindex="-1">Cheryl Taylor</h2><p class="job">VP, Client Engagement - National Accounts at Voya Financial</p>
+      <h2 tabindex="-1">Cheryl Taylor</h2><p class="job">VP, Client Engagement – National Accounts at Voya Financial</p>
       <blockquote>“Sean is an exceptional leader who combines strategic thinking with a disciplined focus on execution and results.”</blockquote>
       <details><summary>Full recommendation</summary><div class="full"><p>I have had the pleasure of partnering with Sean Miro during a period of significant transformation and growth. Sean is an exceptional leader who combines strategic thinking with a disciplined focus on execution and results.</p><p>What sets Sean apart is his unique ability to build strong partnerships, create operational excellence, while leading teams through change with confidence and clarity. His leadership in developing and implementing new service models has helped reshape how teams support clients while driving greater efficiency, accountability, and collaboration across an organization.</p><p>Beyond his professional accomplishments, Sean is a leader who genuinely invests in people. He empowers those around him, creates strong team cultures, and approaches every challenge with integrity and accountability. I would highly recommend Sean to any organization seeking a transformational leader who can drive both operational excellence and meaningful business results.</p></div></details>
     </article>
     <article class="detail quote" data-detail="juan">
-      <p class="title">Same-team colleague</p>
-      <h2 tabindex="-1">Juan Valentín</h2><p class="job">AVP, Contact Center Operations Executive | Customer Experience &amp; Workforce Optimization Leader | Retirement Services | Digital Transformation | Process Improvement</p>
+      <p class="title">Former teammate</p>
+      <h2 tabindex="-1">Juan Valentín</h2><p class="job">AVP, Contact Center Operations</p>
       <blockquote>“Sean possesses a rare combination of operational excellence and strategic vision.”</blockquote>
       <details><summary>Full recommendation</summary><div class="full"><p>I have had the privilege of working with Sean Miro for more than 12 years across a variety of leadership roles, strategic initiatives, and large-scale business transformations. Throughout that time, Sean has consistently demonstrated exceptional leadership, deep industry expertise, and an unwavering commitment to delivering results.</p><p>Sean possesses a rare combination of operational excellence and strategic vision. I have partnered with him on major organizational initiatives, including large-scale offshore transitions, performance improvement programs, coaching and development strategies, and enterprise-wide objective setting across organizations of hundreds of employees. In every situation, Sean brought thoughtful leadership, strong collaboration, and a solutions-oriented mindset.</p><p>What sets Sean apart is the breadth of his knowledge and his ability to connect business strategy with customer and employee outcomes. His expertise spans retirement services, annuities, health accounts, benefits, and customer service operations. He is equally effective leading large organizations, presenting to prospective clients, developing talent, or driving operational improvements. Sean is an engaging communicator, a trusted business partner, and someone who quickly earns the respect of those around him.</p><p>Beyond his impressive experience and technical knowledge, Sean is highly coachable, continuously seeks opportunities to learn and grow, and consistently embraces new challenges. Whether leading teams of hundreds of employees, supporting client acquisition efforts, or driving transformational change, Sean delivers with professionalism, integrity, and impact.</p><p>I would highly recommend Sean to any organization seeking a proven leader who combines business acumen, operational expertise, and a genuine passion for people development and customer success. He is an outstanding professional and someone I have been fortunate to work alongside throughout my career.</p></div></details>
     </article>
     <article class="detail quote" data-detail="campbell">
-      <p class="title">Same-team colleague</p>
-      <h2 tabindex="-1">Daren Campbell</h2><p class="job">Benefit Program Analyst | Employee Benefits</p>
+      <p class="title">Former teammate</p>
+      <h2 tabindex="-1">Daren Campbell</h2><p class="job">Benefit Program Analyst</p>
       <blockquote>“Throughout our time together, Sean consistently demonstrated exceptional leadership, strategic thinking, and a genuine commitment to both team and individual growth.”</blockquote>
       <details><summary>Full recommendation</summary><div class="full"><p>I am pleased to provide this recommendation for Sean Miro, with whom I had the privilege to work at Voya Financial.</p><p>Throughout our time together, Sean consistently demonstrated exceptional leadership, strategic thinking, and a genuine commitment to both team and individual growth. His ability to balance high-level organizational goals with the needs of his team was instrumental in fostering a collaborative and positive environment.</p><p>Sean led by example, showing integrity and adaptability even in the face of challenges. Sean was a mentor to many on his team as well as other leadership staff, offering valuable insights into effective problem-solving, project management and development.</p><p>In addition, he possesses a keen analytical mind and a results-driven approach. With a goal of delivering on objectives, Sean often exceeded expectations.</p><p>I wholeheartedly recommend Sean for any leadership role or professional opportunity. The combination of their vision, empathy and operational consistency makes him an asset to any organization.</p><p>Sincerely<br>Daren Campbell</p></div></details>
     </article>
     <article class="detail quote" data-detail="carreras">
-      <p class="title">Cross-team colleague</p>
-      <h2 tabindex="-1">Anthony Carreras, ARPS, QKS™</h2><p class="job">Retirement Services &amp; Client Relationship Management Professional | ARPS | QKS™ | Plan Sponsor Relations | Retirement Plan Operations | Client Advocacy</p>
+      <p class="title">Cross-functional colleague</p>
+      <h2 tabindex="-1">Anthony Carreras, ARPS, QKS™</h2><p class="job">Retirement Services &amp; Client Relationship Management Professional</p>
       <blockquote>“Sean has always shown great leadership and care for those on his teams. He is an effective leader who brings operational excellence to the organizations he works with. I highly recommend Sean to improve your business.”</blockquote>
       
     </article>
     <article class="detail quote" data-detail="tim">
-      <p class="title">Cross-team colleague</p>
-      <h2 tabindex="-1">Tim Calcaterra</h2><p class="job">Director, Health Implementation Technical Services/Operations at Voya Financial</p>
+      <p class="title">Cross-functional colleague</p>
+      <h2 tabindex="-1">Tim Calcaterra</h2><p class="job">Director, Health Implementation Technical Services &amp; Operations at Voya Financial</p>
       <blockquote>“He excels at simplifying complex challenges, building trust with customers, and advocating for solutions that benefit both internal and external stakeholders.”</blockquote>
       <details><summary>Full recommendation</summary><div class="full"><p>Sean is a great partner and leader who consistently demonstrates strong customer focus, thoughtful leadership, and genuine care for his team. He excels at simplifying complex challenges, building trust with customers, and advocating for solutions that benefit both internal and external stakeholders. His ability to navigate difficult situations with professionalism, clarity, and empathy makes him a trusted advisor and valued colleague. I've greatly appreciated the opportunity to work alongside Sean and would highly recommend him to any organization looking for a customer-centric leader who delivers results while putting people first.</p></div></details>
     </article>
     <article class="detail quote" data-detail="ramoz">
-      <p class="title">Junior colleague</p>
+      <p class="title">Colleague</p>
       <h2 tabindex="-1">Jessica Ramoz</h2><p class="job">Associate Director at Voya Financial</p>
       <blockquote>“I’ve had the privilege of working alongside Sean, and he is one of those rare leaders who elevates everyone around him. He leads with clarity, consistency, and genuine care—qualities that make people want to follow him. As a mentor, he invests in others’ growth, challenges them in meaningful ways, and celebrates their wins as if they were his own. As a peer and colleague, he’s collaborative and someone you can always count on. Sean exemplifies what leadership should look like—supportive, intentional, and committed to helping people thrive.”</blockquote>
       
     </article>
     <article class="detail quote" data-detail="carle">
-      <p class="title">Former direct report</p>
-      <h2 tabindex="-1">Jessica Carle</h2><p class="job">Manager, Client Services &amp; Account Management | Employee Benefits Administration | People Leadership | Client Experience | Process Improvement</p>
+      <p class="title">Direct report</p>
+      <h2 tabindex="-1">Jessica Carle</h2><p class="job">Manager, Client Services &amp; Account Management</p>
       <blockquote>“I had the opportunity to work closely with Sean, and he’s one of the best leaders I’ve worked with. He leads with purpose, empathy, and integrity while providing candid, actionable feedback in real time that truly helps people grow. He leads by example every day and has a way of bringing out the best in the people around him.”</blockquote>
       
     </article>
     <article class="detail quote" data-detail="nixon">
-      <p class="title">Former direct report</p>
-      <h2 tabindex="-1">Benjamin Nixon, CRPC®</h2><p class="job">Wealth Consultant with Voya Financial Advisors</p>
+      <p class="title">Direct report</p>
+      <h2 tabindex="-1">Benjamin Nixon, CRPC®</h2><p class="job">Wealth Consultant at Voya Financial Advisors</p>
       <blockquote>“Sean is a fantastic manager who clearly articulates expectations and drives forward with his team to get results. When Sean managed me directly, his influence and guidance helped me grow into even bigger and better roles. Sean is an asset that can't be overstated to any organization he has been a part of.”</blockquote>
       
     </article>
@@ -764,7 +775,7 @@ dialog{overscroll-behavior:contain}
   </div>
 </section>
 <section class="split tool" data-view="toolkit" hidden>
-   <div><h2>What would you do with four extra minutes per call?</h2>
+   <div><h2>What could your team do with four minutes saved per call?</h2>
    <p>I built 11 tools to help service leaders test decisions about staffing, costs and customer experience. Try an example here, then explore the full toolkit.</p>
    <p>When a change frees up time, I look at where it can help most, from coaching a new hire to resolving a tricky case for a customer.</p>
    <a class="button" href="https://strj2152003.github.io/contact-center-toolkit/#aht" target="_blank" rel="noopener noreferrer">Open the full toolkit</a></div>
@@ -779,9 +790,9 @@ dialog{overscroll-behavior:contain}
 <section class="bio contact" data-view="connect" hidden>
   <div class="portraitCol"><div class="portrait"><img src="headshot.jpg" width="520" height="503" alt="Sean Miro"></div><div class="social"><a href="mailto:seanmiro1@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email</a><a href="https://www.linkedin.com/in/Seanmiro/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>LinkedIn</a></div></div>
   <div class="intro"><h2>What would you like to change about the service your clients receive?</h2>
-  <p>I’m exploring senior leadership roles in client services, operations and business transformation, as well as select fractional COO engagements. I’d be glad to hear about the team you’re building or the problem you’re working on.</p>
+  <p>I’m exploring senior leadership roles in client services, operations and business transformation, as well as select fractional COO work. I’d be glad to hear about the team you’re building or the problem you’re working on.</p>
   <p>Schedule a conversation or email me at <a class="inline" href="mailto:seanmiro1@gmail.com">seanmiro1@gmail.com</a>.</p>
-  <div class="actions"><a class="button" href="https://calendly.com/seanmiro/30min" data-calendly-popup target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Schedule a conversation</a><a class="textlink" href="Sean_Miro.vcf" download="Sean_Miro.vcf">Save my contact</a></div></div>
+  <div class="actions"><a class="button" href="https://calendly.com/seanmiro/30min" data-calendly-popup target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Schedule a conversation</a><a class="textlink" href="Sean_Miro.vcf" download="Sean_Miro.vcf">Save my contact</a><a class="textlink" href="mailto:seanmiro1@gmail.com?subject=R%C3%A9sum%C3%A9%20request">Résumé available on request</a></div></div>
 </section>
 <section class="find" data-view="search" aria-label="Portfolio search" hidden>
   <form role="search" aria-label="Portfolio">
@@ -798,28 +809,14 @@ dialog{overscroll-behavior:contain}
 <noscript><p class="wide">Enable JavaScript for individual case studies. You can also use the email and LinkedIn links or&nbsp;<a href="https://strj2152003.github.io/contact-center-toolkit/#aht">open the toolkit</a>.</p></noscript>
 </main>
 <footer><div class="wide">
-<span>© 2026 Sean Miro</span><div class="foot-links"><a href="mailto:seanmiro1@gmail.com">Email</a><a href="https://www.linkedin.com/in/Seanmiro/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><span class="motto">Service Leadership in Practice</span></div><a id="presentation-pi" class="presentation-pi" href="https://seanmiro.com/Aeagle/" target="_blank" rel="noopener noreferrer nofollow" aria-label="Open American Eagle presentation in a new tab" aria-keyshortcuts="Shift+A">π</a></footer>
-<dialog id="principles" aria-labelledby="how">
-<div class="modal">
-<button class="close" aria-label="Close" autofocus><svg class="icon"><use href="#i-close"/></svg></button>
-<h2 id="how">How I lead</h2>
-<p>After more than 25 years in financial services, from personal banking to leading retirement and health account operations, I've come to rely on three habits.</p>
+<span>© 2026 Sean Miro</span><div class="foot-links"><a href="mailto:seanmiro1@gmail.com">Email</a><a href="https://www.linkedin.com/in/Seanmiro/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><span class="motto">Service Leadership in Practice</span></div></footer>
 
-<h3>No one should have to wonder who's handling it.</h3>
-<p>Launching a benefits program is stressful for an employer, and silence makes it worse. At Voya, my team joined implementation meetings from the start. By the handoff, clients already knew us, knew who owned each open issue, and knew when they'd hear from us.</p>
-<h3>People grow by doing the work.</h3>
-<p>Coaching and development plans matter most when they lead to real responsibility. In Health Account Solutions, four people on my team earned promotions, including one to manager.</p>
-<h3>One complaint is rarely just one complaint.</h3>
-<p>When a client runs into a problem, my first question is who else it might be affecting. At Voya, that meant working across teams to fix recurring issues at the source, and client escalations dropped 30%.</p>
-<div class="actions"><a class="button" href="#impact/leadership">Explore my impact</a><a class="textlink" href="#experience">View experience</a></div>
-</div>
-</dialog>
 <script>
 (() => {
 'use strict';
 const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
-const banner=$('#banner'), name=$('#name'), dialog=$('#principles');
+const banner=$('#banner'), name=$('#name'), principles=$('#principles');
 const titles={profile:'Business Operations & Transformation Executive',impact:'Career Impact',experience:'Operations Experience',toolkit:'Contact Center Toolkit',recommendations:'Recommendations',connect:'Let’s Connect',search:'Search'};
 const views=all('[data-view]');
 const aliases={resources:'toolkit',top:'profile',main:'profile',about:'how-i-lead',capabilities:'how-i-lead',schedule:'connect',content:'profile'};
@@ -869,10 +866,10 @@ for(const key of ['experience','impact','recommendations']){
 }
 addEntry('#experience','Operations experience','Career history','Explore my roles at Voya Financial, The Hartford, MetLife and more.');
 addEntry('#impact','Career impact','Case studies','Service turnaround, annual savings, productivity and client satisfaction.');
-addEntry('#how-i-lead','How I lead','Leadership',copy(dialog,'h3,p'),'coaching leadership development');
+addEntry('#how-i-lead','How I lead','Leadership',copy(principles,'h3,p'),'coaching leadership development');
 addEntry('#toolkit',titles.toolkit,'Tools and calculators',copy($('.tool'),'h2,p,label'),'AHT average handle time staffing capacity');
 addEntry('#connect','Let’s connect','Contact',copy($('.contact'),'h2,p,.actions a'),'calendar LinkedIn');
-addEntry('#profile','Sean Miro','Profile',copy($('#introduction'),'p.standfirst')+' '+copy($('.results'),'strong,span'),copy($('#introduction'),'.title')+' U.S. offshore teams tiered service');
+addEntry('#profile','Sean Miro','Profile',copy($('#introduction'),'p.standfirst')+' '+copy($('.results'),'.stat > strong,.stat > span'),copy($('#introduction'),'.title')+' U.S. offshore teams tiered service');
 function updateSearch(){
   const q=normalize(search.value);
   const terms=q.split(' ');
@@ -924,10 +921,13 @@ function parseRoute(hash){
   if(key.startsWith('rec-')){detail=key.slice(4);key='recommendations'}
   if(Object.hasOwn(aliases,key))key=aliases[key];
   const showPrinciples=key==='how-i-lead';
+  if(key==='impact')detail=({retirement:'health',satisfaction:'leadership',productivity:'model',escalations:'turnaround'})[detail]||detail;
   return {key:Object.hasOwn(titles,key)?key:'profile',detail,showPrinciples};
 }
 function showPrinciples(){
-  if(!dialog.open)dialog.showModal();
+  const heading=$('#how-i-lead');
+  heading.focus({preventScroll:true});
+  principles.scrollIntoView({block:'start'});
   eventCount('view-about','Section viewed • about',true);
   eventCount('view-capabilities','Section viewed • capabilities',true);
 }
@@ -983,7 +983,6 @@ window.addEventListener('resize',markCurrent);
 
 function render(first=false,restore=null){
   const {key,detail,showPrinciples:openPrinciples}=parseRoute(location.hash);
-  if(dialog.open&&!openPrinciples)dialog.close();
   const isHome=key==='profile';
   document.body.dataset.page=key;
   $('#introduction').hidden=!isHome;
@@ -1041,7 +1040,6 @@ document.addEventListener('click',e=>{
   if(plain&&a.classList.contains('skip')){
     e.preventDefault();(document.body.dataset.page==='profile'?name:$('#main')).focus();return;
   }
-  if(plain&&href==='#how-i-lead'){e.preventDefault();showPrinciples();return}
   if(plain&&href.startsWith('#')){
     if(href===location.hash){e.preventDefault();render()}
     else {
@@ -1065,11 +1063,6 @@ document.addEventListener('click',e=>{
 all('.quote details').forEach(d=>d.addEventListener('toggle',()=>{
  if(d.open)eventCount('recommendation-toggle','Read full recommendation');
 }));
-dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
-dialog.addEventListener('close',()=>{
- if(parseRoute(location.hash).showPrinciples)history.replaceState(null,'','#profile');
-});
 window.addEventListener('hashchange',()=>render(false,history.state?.returnTo));
 window.addEventListener('message',e=>{
  if(e.origin!=='https://calendly.com'||e.data?.event!=='calendly.event_scheduled')return;
@@ -1080,18 +1073,6 @@ window.addEventListener('scroll',()=>{
  const depth=100*(scrollY+innerHeight)/document.documentElement.scrollHeight;
  for(const n of [25,50,75,90])if(depth>=n)eventCount('scroll-'+n,'Page depth '+n+'%',true);
 },{passive:true});
-document.addEventListener('keydown', function (event) {
-  if (event.defaultPrevented || event.repeat || event.isComposing ||
-      !event.shiftKey || event.ctrlKey || event.altKey || event.metaKey ||
-      event.key.toLowerCase() !== 'a') return;
-  const target = event.target;
-  if (target.isContentEditable ||
-      target.closest?.('input, textarea, select, [role="textbox"], [role="combobox"], [role="searchbox"]')) return;
-  const link = document.getElementById('presentation-pi');
-  if (!link) return;
-  event.preventDefault();
-  link.click();
-});
 
 const form=$('.calculator');
  function compute(){
