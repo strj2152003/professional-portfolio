@@ -419,7 +419,9 @@ dialog{overscroll-behavior:contain}
 .detail+.detail{border-top:1px solid #bed3e3;margin-top:clamp(2rem,5vw,3.75rem);padding-top:clamp(2rem,5vw,3.75rem)}
 .detail .textlink,.reading-end .textlink,.quote summary{min-height:44px}
 .quote summary{align-content:center}
-.quote details{padding-block:.35rem}
+.quote details{padding-block:.35rem;margin-bottom:0}
+/* The expandable recommendation already has a bottom rule; avoid a second divider before the next quote. */
+.quote:has(details)+.quote{border-top:0;margin-top:clamp(1.5rem,3vw,2.5rem);padding-top:0}
 .reading-end{margin-top:2rem;display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1.5rem;justify-content:space-between}
 .reading-end .credit{margin:0;max-width:31rem}
 @media(max-width:760px){
