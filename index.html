@@ -385,7 +385,32 @@ dialog{overscroll-behavior:contain}
   .connect{padding-inline:.72rem}
 }
 
-/* Continuous reading with an optional table of contents on larger screens. */
+/* Keep the header and primary actions together on narrower phones. */
+@media screen and (max-width:760px){
+  .stat{grid-template-columns:clamp(6rem,32%,9rem) minmax(0,1fr)}
+  .stat span{text-wrap:balance}
+  .feature .textlink,.after .textlink{min-height:44px}
+}
+@media screen and (max-width:415px){
+  .feature .actions{gap:.65rem .8rem}
+  .feature .actions a{font-size:clamp(.875rem,3.8vw,.95rem)}
+  .feature .actions .button{padding-inline:.8rem}
+  .feature .actions .textlink{gap:.3rem}
+}
+@media screen and (max-width:374px){
+  .feature .actions .icon{display:none}
+  .feature .actions .button{padding-inline:.62rem}
+  .feature .actions{column-gap:.6rem}
+}
+@media screen and (max-width:345px){
+  .search-link .icon{display:none}
+  .feature .actions{flex-direction:column;align-items:stretch;gap:.25rem}
+  .feature .actions .textlink{align-self:center}
+  .feature .actions .icon{display:block}
+}
+
+/* Keep the same topic links for desktop and phone readers. */
+.index-toggle{display:none}
 .library-index{align-self:start}
 @media screen and (min-width:761px) and (min-height:760px){
   .library-index{position:sticky;top:1.5rem}
@@ -399,6 +424,21 @@ dialog{overscroll-behavior:contain}
 .reading-end .credit{margin:0;max-width:31rem}
 @media(max-width:760px){
   .library-index{display:none}
+  .library-index.with-toggle{display:block}
+  .with-toggle .title,.index-toggle[aria-expanded="false"] + .index{display:none}
+  .index-toggle{
+    display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+    width:100%;min-height:48px;padding:.7rem 1rem;background:#edf5fb;
+    border:1px solid #c4d9e8;border-radius:.5rem;color:#104d78;
+    font-size:1rem;font-weight:600;text-align:left
+  }
+  .index-toggle::after{
+    content:"";flex:none;width:.55rem;height:.55rem;margin:0 .25rem .2rem 0;
+    border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)
+  }
+  .index-toggle[aria-expanded="true"]::after{transform:rotate(225deg);margin-block:.2rem 0}
+  .with-toggle .index{margin-top:.5rem}
+  .with-toggle .index a{min-height:46px;padding:.75rem 1rem;color:#104d78}
   .detail+.detail{margin-top:2rem;padding-top:2rem}
   .detail .actions{gap:.45rem;margin-top:1.1rem}
   .detail h2{font-size:clamp(1.75rem,7.8vw,2.1rem)}
@@ -505,9 +545,10 @@ dialog{overscroll-behavior:contain}
 </section>
 
 <section data-view="impact" class="library" aria-label="Case studies" hidden>
-  <div class="library-index">
+  <div class="library-index with-toggle">
     <p class="title">Case studies</p>
-    <nav class="index" aria-label="Case studies">
+    <button type="button" class="index-toggle" aria-expanded="false" aria-controls="case-index">Jump to a case study</button>
+    <nav id="case-index" class="index" aria-label="Case studies">
       <a href="#impact/turnaround" data-item="turnaround">Service turnaround</a>
       <a href="#impact/leadership" data-item="leadership">Global team leadership</a>
       <a href="#impact/health" data-item="health">Operating cost savings</a>
@@ -587,9 +628,10 @@ dialog{overscroll-behavior:contain}
   </div>
 </section>
 <section data-view="experience" class="library" aria-label="Career history" hidden>
-  <div class="library-index">
+  <div class="library-index with-toggle">
     <p class="title">Career history</p>
-    <nav class="index" aria-label="Career history">
+    <button type="button" class="index-toggle" aria-expanded="false" aria-controls="role-index">Jump to a role</button>
+    <nav id="role-index" class="index" aria-label="Career history">
       <a href="#experience/avp" data-item="avp">AVP · Client operations</a>
       <a href="#experience/has" data-item="has">Director · Service design</a>
       <a href="#experience/rps" data-item="rps">Director · Global teams</a>
@@ -907,10 +949,28 @@ function setPager(key){
   }
 }
 
+// The optional phone index never hides the articles themselves.
+for(const button of all('.index-toggle')){
+  button.addEventListener('click',()=>{
+    button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true'));
+  });
+  button.parentElement.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&button.getAttribute('aria-expanded')==='true'&&button.getClientRects().length){
+      button.setAttribute('aria-expanded','false');
+      button.focus();
+    }
+  });
+}
+
 // Show the current entry in the desktop index as the reader scrolls.
 let articles=[], indexLinks=[], activeLink;
 function markCurrent(){
-  if(!indexLinks.length||innerWidth<=760)return;
+  if(!indexLinks.length)return;
+  if(innerWidth<=760){
+    activeLink?.removeAttribute('aria-current');
+    activeLink=null;
+    return;
+  }
   const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
   const focused=articles.findIndex(article=>article.contains(document.activeElement)&&article.getBoundingClientRect().top>=0);
   const i=atEnd?(focused>=0?focused:articles.length-1):
@@ -945,6 +1005,12 @@ function render(first=false,restore=null){
   setPager(key);
   articles=[...current.querySelectorAll('[data-detail]')];
   indexLinks=[...current.querySelectorAll('[data-item]')];
+  const toggle=current.querySelector('.index-toggle');
+  if(toggle){
+    // Restore the open list when Back returns to a topic link.
+    const returning=restore&&indexLinks.some(link=>link.hash===restore.hash);
+    toggle.setAttribute('aria-expanded',String(!!returning));
+  }
   const chosen=articles.find(article=>article.dataset.detail===detail);
   let caption='';
   if(chosen){
