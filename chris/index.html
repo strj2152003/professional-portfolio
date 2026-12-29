@@ -17,6 +17,7 @@
 @media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}.fund-card{position:static;order:-1}.story{display:contents}.visual{order:-2}.story-body{order:0}.head{padding:12px 16px}main{padding:25px 16px 38px}.deck{margin-bottom:21px}.layout{gap:18px}.card{padding:21px}.hero{aspect-ratio:1.5}.brand{font-size:.92rem}.parody{font-size:.69rem}.organizer{margin-bottom:20px}.hero-caption{font-size:.7rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 .support{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}.support h3{font-size:1rem;margin-bottom:5px}.support p{font-size:.86rem;color:var(--muted);line-height:1.45}.support .btn{font-size:.92rem;text-decoration:none;min-height:44px;margin-top:12px}.support .source{font-size:.72rem;text-align:center;margin-top:7px}
+.recent-donation{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:13px 0}.recent-donation:last-child{border-bottom:none}.recent-donation .avatar{font-size:.78rem;font-weight:850;width:38px;height:38px}.recent-donation p{font-size:.82rem;color:var(--muted);margin-top:1px}.donation-amount{margin-left:auto;font-size:1.14rem;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -48,6 +49,10 @@
 <button class="tier" data-amount="500"><strong>$500</strong><span>Emergency credit card counseling</span><i aria-hidden="true">›</i></button>
 <button class="tier" data-amount="1000"><strong>$1,000</strong><span>Hope of retiring before age 90</span><i aria-hidden="true">›</i></button>
 </div></section>
+<section class="section" aria-labelledby="recent-title"><h2 id="recent-title">Recent donations</h2><p class="muted">Campaign pledges · No actual money was collected.</p>
+<div class="recent-donation"><div class="avatar" aria-hidden="true">JV</div><div><strong>Juan Valentin</strong><p>Recent donation</p></div><strong class="donation-amount">$150</strong></div>
+<div class="recent-donation"><div class="avatar" aria-hidden="true">SM</div><div><strong>Sean Miro</strong><p>Recent donation</p></div><strong class="donation-amount">$250</strong></div>
+</section>
 <section class="section" aria-labelledby="support-title"><h2 id="support-title">Words of encouragement</h2><p class="muted">Messages of support during this difficult time.</p>
 <div class="comment"><div class="avatar" aria-hidden="true">💳</div><div><strong>Anonymous Credit Card</strong><p>“I was not emotionally prepared for Fifth Avenue.”</p></div></div>
 <div class="comment"><div class="avatar" aria-hidden="true">🛍️</div><div><strong>Last Year's Birthday Budget</strong><p>“Stay strong, Chris. I know what you're going through.”</p></div></div>
@@ -59,10 +64,10 @@
 </article>
 <aside class="card fund-card" aria-label="Campaign statistics">
 <p class="balance-label">Funds raised</p>
-<div class="balance" id="balance" aria-live="polite">$0.37</div>
+<div class="balance" id="balance" aria-live="polite">$400.37</div>
 <p class="goal">of our $10,000 goal</p>
-<div class="meter" role="progressbar" aria-label="Donation goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill" style="width:0.0037%"></span></div>
-<div class="meter-caption"><span id="percent">0.00% funded</span><span id="donors">1 donor</span></div>
+<div class="meter" role="progressbar" aria-label="Donation goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4.00"><span id="progress-fill" style="width:4.0037%"></span></div>
+<div class="meter-caption"><span id="percent">4.00% funded</span><span id="donors">3 donors</span></div>
 <button class="btn" id="donate">♥ &nbsp; Donate</button>
 <button class="btn secondary" id="share">Share the crisis ↗</button>
 <p class="tiny">All proceeds go toward moral support.</p>
@@ -88,7 +93,7 @@
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2}),whole=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
-let amount=25,total=.37,donors=1,lastFocus=null,timeout;
+let amount=25,total=400.37,donors=3,lastFocus=null,timeout;
 const dialog=$('pledge-dialog'), form=$('pledge-form'), success=$('success');
 function select(n){amount=n; document.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.choice)===amount)));$('confirm').textContent='Pledge '+whole(amount);}
 function open(n=25){lastFocus=document.activeElement;form.hidden=false;success.hidden=true;$('modal-title').textContent="Support Chris's wallet";select(n);dialog.showModal();document.querySelector('[data-choice][aria-pressed="true"]').focus();}
