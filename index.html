@@ -527,7 +527,7 @@ dialog{overscroll-behavior:contain}
      <h1 id="name" tabindex="-1">Sean Miro</h1>
      <p class="title">Business Operations &amp; Transformation Executive</p>
      <p class="standfirst">I develop leaders and simplify complex operations so teams can deliver on the promises they make to clients.</p>
-     <div class="actions"><a class="button light" href="#impact">Explore my impact</a><a class="textlink" href="Sean_Miro_Resume.pdf?v=1.6" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>View résumé (PDF)</a></div>
+     <div class="actions"><a class="button light" href="#impact">Explore my impact</a></div>
    </div>
    <div class="headshot"><div class="portrait"><img src="headshot.jpg" width="520" height="503" fetchpriority="high" alt="Sean Miro"></div></div>
  </section>
@@ -678,7 +678,7 @@ dialog{overscroll-behavior:contain}
       <p class="title">Webster Bank</p><h2 tabindex="-1">Personal Banker</h2>
       <p class="standfirst">I helped clients open accounts, handle everyday banking and choose financial solutions that fit their needs.</p><p>I also supported teller operations and branch compliance.</p>
     </article>
-    <div class="reading-end"><a class="textlink" href="Sean_Miro_Resume.pdf?v=1.6" download="Sean_Miro_Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Download résumé (PDF)</a><a href="#experience" class="textlink">Back to top ↑</a></div>
+    <div class="reading-end"><a href="#experience" class="textlink">Back to top ↑</a></div>
   </div>
 </section>
 <section data-view="recommendations" class="library" aria-label="Colleagues" hidden>
@@ -789,7 +789,7 @@ dialog{overscroll-behavior:contain}
   <div class="intro"><h2>What would you like to change about the service your clients receive?</h2>
   <p>I’m exploring senior leadership roles in client services, operations and business transformation, as well as select fractional COO engagements. I’d be glad to hear about the team you’re building or the problem you’re working on.</p>
   <p>Schedule a conversation or email me at <a class="inline" href="mailto:seanmiro1@gmail.com">seanmiro1@gmail.com</a>.</p>
-  <div class="actions"><a class="button" href="https://calendly.com/seanmiro/30min" data-calendly-popup target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Schedule a conversation</a><a class="textlink" href="Sean_Miro.vcf" download="Sean_Miro.vcf">Save my contact</a><a class="textlink" href="Sean_Miro_Resume.pdf?v=1.6" download="Sean_Miro_Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Download résumé (PDF)</a></div></div>
+  <div class="actions"><a class="button" href="https://calendly.com/seanmiro/30min" data-calendly-popup target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Schedule a conversation</a><a class="textlink" href="Sean_Miro.vcf" download="Sean_Miro.vcf">Save my contact</a></div></div>
 </section>
 <section class="find" data-view="search" aria-label="Portfolio search" hidden>
   <form role="search" aria-label="Portfolio">
@@ -803,7 +803,7 @@ dialog{overscroll-behavior:contain}
   <a rel="prev"><span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Previous</span><strong></strong></a>
   <a rel="next"><span>Next<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><strong></strong></a>
 </nav>
-<noscript><p class="wide">Enable JavaScript for individual case studies. You can also use the résumé, email and LinkedIn links, or&nbsp;<a href="https://strj2152003.github.io/contact-center-toolkit/#aht">open the toolkit</a>.</p></noscript>
+<noscript><p class="wide">Enable JavaScript for individual case studies. You can also use the email and LinkedIn links or&nbsp;<a href="https://strj2152003.github.io/contact-center-toolkit/#aht">open the toolkit</a>.</p></noscript>
 </main>
 <footer><div class="wide">
 <span>© 2026 Sean Miro</span><div class="foot-links"><a href="mailto:seanmiro1@gmail.com">Email</a><a href="https://www.linkedin.com/in/Seanmiro/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><span class="motto">Service Leadership in Practice</span></div><a id="presentation-pi" class="presentation-pi" href="https://seanmiro.com/Aeagle/" target="_blank" rel="noopener noreferrer nofollow" aria-label="Open American Eagle presentation in a new tab" aria-keyshortcuts="Shift+A">π</a></footer>
@@ -875,7 +875,6 @@ addEntry('#how-i-lead','How I lead','Leadership',copy(dialog,'h3,p'),'coaching l
 addEntry('#toolkit',titles.toolkit,'Tools and calculators',copy($('.tool'),'h2,p,label'),'AHT average handle time staffing capacity');
 addEntry('#connect','Let’s connect','Contact',copy($('.contact'),'h2,p,.actions a'),'calendar LinkedIn');
 addEntry('#profile','Sean Miro','Profile',copy($('#introduction'),'p.standfirst')+' '+copy($('.results'),'strong,span'),copy($('#introduction'),'.title')+' U.S. offshore teams tiered service');
-addEntry($('.feature a[href*="Sean_Miro_Resume.pdf"]').getAttribute('href'),'View résumé (PDF)','Résumé','Open my résumé in a new tab.','cv resume');
 function updateSearch(){
   const q=normalize(search.value);
   const terms=q.split(' ');
@@ -1053,7 +1052,6 @@ document.addEventListener('click',e=>{
     }
   }
   if(href.startsWith('mailto:'))eventCount('email-contact','Email contact click');
-  if(href.includes('Sean_Miro_Resume.pdf'))eventCount('resume-download','Résumé download click');
   if(href.endsWith('.vcf'))eventCount('vcard-download','Save contact');
   if(href.includes('linkedin.com/in/Seanmiro'))eventCount('linkedin-profile','LinkedIn profile click');
   if(href==='#toolkit')eventCount('toolkit-section','Explore toolkit section');
