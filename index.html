@@ -497,8 +497,8 @@ dialog{overscroll-behavior:contain}
 <section data-view="profile" aria-labelledby="results-heading">
  <h2 id="results-heading" class="sr">Selected results at Voya Financial</h2>
  <div class="results">
-   <a class="stat" href="#impact/leadership"><strong>300</strong><span>Employees on the U.S. and offshore teams I led</span></a>
-   <a class="stat" href="#impact/model"><strong>~2,500</strong><span>Clients supported by the tiered service model I designed</span></a>
+   <a class="stat" href="#impact/leadership"><strong>300</strong><span>Employees on the global service team I led</span></a>
+   <a class="stat" href="#impact/model"><strong>~2,500</strong><span>Clients supported by the service model I designed</span></a>
    <a class="stat" href="#impact/health"><strong>~$1.5M</strong><span>Annual savings from simplifying operations</span></a>
  </div>
  <div class="after"><p>I’m exploring leadership roles in client services, operations and business transformation.</p><a href="#how-i-lead" class="textlink" aria-haspopup="dialog">How I lead</a></div>
@@ -510,12 +510,12 @@ dialog{overscroll-behavior:contain}
     <nav class="index" aria-label="Case studies">
       <a href="#impact/turnaround" data-item="turnaround">Service turnaround</a>
       <a href="#impact/leadership" data-item="leadership">Global team leadership</a>
-      <a href="#impact/health" data-item="health">Health account savings</a>
-      <a href="#impact/retirement" data-item="retirement">Service center savings</a>
+      <a href="#impact/health" data-item="health">Operating cost savings</a>
+      <a href="#impact/retirement" data-item="retirement">Service efficiency</a>
       <a href="#impact/satisfaction" data-item="satisfaction">Client satisfaction</a>
       <a href="#impact/productivity" data-item="productivity">Team productivity</a>
-      <a href="#impact/escalations" data-item="escalations">Client escalations</a>
-      <a href="#impact/model" data-item="model">Tiered service</a>
+      <a href="#impact/escalations" data-item="escalations">Fewer escalations</a>
+      <a href="#impact/model" data-item="model">Service design</a>
       <a href="#impact/growth" data-item="growth">Winning partnerships</a>
     </nav>
   </div>
@@ -590,9 +590,9 @@ dialog{overscroll-behavior:contain}
   <div class="library-index">
     <p class="title">Career history</p>
     <nav class="index" aria-label="Career history">
-      <a href="#experience/avp" data-item="avp">AVP, Health Accounts</a>
-      <a href="#experience/has" data-item="has">Director, Health Accounts</a>
-      <a href="#experience/rps" data-item="rps">Director, Retirement</a>
+      <a href="#experience/avp" data-item="avp">AVP · Client operations</a>
+      <a href="#experience/has" data-item="has">Director · Service design</a>
+      <a href="#experience/rps" data-item="rps">Director · Global teams</a>
       <a href="#experience/hartford" data-item="hartford">The Hartford</a>
       <a href="#experience/metlife" data-item="metlife">MetLife</a>
       <a href="#experience/travelers" data-item="travelers">Travelers Life &amp; Annuity</a>
@@ -733,7 +733,7 @@ dialog{overscroll-behavior:contain}
    <div><h2>What would you do with four extra minutes per call?</h2>
    <p>I built 11 tools to help service leaders test decisions about staffing, costs and customer experience. Try an example here, then explore the full toolkit.</p>
    <p>When a change frees up time, I look at where it can help most, from coaching a new hire to resolving a tricky case for a customer.</p>
-   <a class="button" href="https://strj2152003.github.io/contact-center-toolkit/#aht" target="_blank" rel="noopener noreferrer">Open all 11 tools</a></div>
+   <a class="button" href="https://strj2152003.github.io/contact-center-toolkit/#aht" target="_blank" rel="noopener noreferrer">Open the full toolkit</a></div>
    <form class="calculator" aria-label="Handle time calculator">
    <h2>Monthly capacity</h2>
    <label for="volume">Calls per month</label><input id="volume" type="number" inputmode="numeric" min="0" max="100000000" step="1" required value="100000">
@@ -812,10 +812,10 @@ function addEntry(href,title,context,body,keywords='',full=''){
     text:normalize([title,context,body,keywords].join(' ')),extra:normalize(full)});
 }
 const keywords={
-  avp:'health account operations offshore staffing',has:'health account operations automation',
+  avp:'health accounts operations offshore staffing',has:'health accounts operations automation',
   rps:'retirement operations contact center call center',hartford:'back office operations',
   metlife:'call center operations',satisfaction:'BPO outsourcing',leadership:'contact center operations',
-  retirement:'contact center operations',health:'benefits operations',productivity:'workflow automation'
+  retirement:'contact center operations',health:'benefits operations',model:'tiered service',productivity:'workflow automation'
 };
 for(const key of ['experience','impact','recommendations']){
   const section=$('[data-view="'+key+'"]');
@@ -832,7 +832,7 @@ addEntry('#impact','Career impact','Case studies','Service turnaround, annual sa
 addEntry('#how-i-lead','How I lead','Leadership',copy(dialog,'h3,p'),'coaching leadership development');
 addEntry('#toolkit',titles.toolkit,'Tools and calculators',copy($('.tool'),'h2,p,label'),'AHT average handle time staffing capacity');
 addEntry('#connect','Let’s connect','Contact',copy($('.contact'),'h2,p,.actions a'),'calendar LinkedIn');
-addEntry('#profile','Sean Miro','Profile',copy($('#introduction'),'p.standfirst')+' '+copy($('.results'),'strong,span'),copy($('#introduction'),'.title'));
+addEntry('#profile','Sean Miro','Profile',copy($('#introduction'),'p.standfirst')+' '+copy($('.results'),'strong,span'),copy($('#introduction'),'.title')+' U.S. offshore teams tiered service');
 addEntry($('.feature a[href*="Sean_Miro_Resume.pdf"]').getAttribute('href'),'View résumé (PDF)','Résumé','Open my résumé in a new tab.','cv resume');
 function updateSearch(){
   const q=normalize(search.value);
